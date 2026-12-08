@@ -1,53 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-   <url>
-      <loc>https://vijayho.com/index-5-dark.html</loc>
-      <lastmod>2026-11-18</lastmod>
-      <priority>1.0</priority>
-   </url>
-   <url>
-      <loc>https://vijayho.com/about-dark.html</loc>
-      <lastmod>2026-11-18</lastmod>
-      <priority>0.8</priority>
-   </url>
-   <url>
-      <loc>https://vijayho.com/tech-services-dark.html</loc>
-      <lastmod>2026-11-18</lastmod>
-      <priority>0.9</priority>
-   </url>
-   <url>
-      <loc>https://vijayho.com/meta-360-dark.html</loc>
-      <lastmod>2026-11-18</lastmod>
-      <priority>0.85</priority>
-   </url>
-   <url>
-      <loc>https://vijayho.com/google-ads-dark.html</loc>
-      <lastmod>2026-11-18</lastmod>
-      <priority>0.85</priority>
-   </url>
-   <url>
-      <loc>https://vijayho.com/seo-dark.html</loc>
-      <lastmod>2026-11-18</lastmod>
-      <priority>0.85</priority>
-   </url>
-   <url>
-      <loc>https://vijayho.com/web-development-dark.html</loc>
-      <lastmod>2026-11-18</lastmod>
-      <priority>0.85</priority>
-   </url>
-   <url>
-      <loc>https://vijayho.com/app-development-dark.html</loc>
-      <lastmod>2026-11-18</lastmod>
-      <priority>0.85</priority>
-   </url>
-   <url>
-      <loc>https://vijayho.com/crm-erp-dark.html</loc>
-      <lastmod>2026-11-18</lastmod>
-      <priority>0.85</priority>
-   </url>
-   <url>
-      <loc>https://vijayho.com/contact-v1-dark.html</loc>
-      <lastmod>2026-11-18</lastmod>
-      <priority>0.7</priority>
-   </url>
+   <!-- Core Landing Pages -->
+   <url><loc>https://vijayho.com/index-5-dark.html</loc><lastmod>2026-11-18</lastmod><priority>1.0</priority></url>
+   <url><loc>https://vijayho.com/about-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
+   <url><loc>https://vijayho.com/tech-services-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.9</priority></url>
+   <url><loc>https://vijayho.com/creative-services-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.9</priority></url>
+
+   <!-- Tech Sub-Services -->
+   <url><loc>https://vijayho.com/meta-360-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/google-ads-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/seo-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/web-development-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/app-development-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/crm-erp-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+
+   <!-- Creative Sub-Services -->
+   <url><loc>https://vijayho.com/ugc-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/ai-video-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/graphics-design-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/logo-creation-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/social-media-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/influencer-marketing-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+   <url><loc>https://vijayho.com/mac-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.85</priority></url>
+
+   <!-- Conversion Pages -->
+   <url><loc>https://vijayho.com/portfolio-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
+   <url><loc>https://vijayho.com/contact-v1-dark.html</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
 </urlset>
