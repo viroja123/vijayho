@@ -11,6 +11,11 @@
    <!-- Place favicon.ico in the root directory -->
    <link rel="shortcut icon" type="image/x-icon" href="../../assets/img/logo/favicon.png">
 
+   <!-- Google Fonts for Hero Cards Showcase -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
    <!-- CSS here -->
    <link rel="stylesheet" href="../../assets/css/bootstrap.css">
    <link rel="stylesheet" href="../../assets/css/animate.css">
@@ -193,12 +198,490 @@
          
 <main>
    <style>
+      @property --ai-angle {
+         syntax: "<angle>";
+         initial-value: 0deg;
+         inherits: false;
+      }
+
       @keyframes crFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
       @keyframes crPulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
       .vj-cr-partner { animation: crFloat 4.5s ease-in-out infinite; display: inline-flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.15); padding: 12px 26px; border-radius: 50px; }
       .vj-cr-radar { width: 10px; height: 10px; background: #FFFFFF; border-radius: 50%; display: inline-block; animation: crPulse 2s infinite; }
       .vj-cr-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 22px 14px; min-height: 125px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: all 0.3s ease; }
       .vj-cr-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+
+      /* Provided Social Cards Hover Showcase (scoped & aligned to page spacing) */
+      .vj-sm-showcase {
+         position: relative;
+         width: 100%;
+         max-width: 1340px;
+         margin: 45px auto 52px;
+         padding: 36px 0;
+         font-family: "Inter", system-ui, -apple-system, sans-serif;
+         color: #f8fafc;
+         text-align: left;
+      }
+
+      .vj-sm-showcase::before {
+         content: "";
+         position: absolute;
+         inset: -16px -32px;
+         background-image:
+            linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+         background-size: 64px 64px;
+         -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 35%, transparent 78%);
+         mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 35%, transparent 78%);
+         pointer-events: none;
+         z-index: 0;
+      }
+
+      .vj-sm-showcase .hero-layout {
+         position: relative;
+         z-index: 1;
+         width: 100%;
+         max-width: 1340px;
+         margin: 0 auto;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 48px;
+      }
+
+      .vj-sm-showcase .hero-copy {
+         flex: 1 1 420px;
+         max-width: 500px;
+      }
+
+      .vj-sm-showcase .hero-eyebrow {
+         font-family: "Inter", system-ui, -apple-system, sans-serif;
+         font-size: 11px;
+         font-weight: 600;
+         letter-spacing: 0.22em;
+         color: #6b6b76;
+         text-transform: uppercase;
+         margin-top: 0;
+         margin-bottom: 18px;
+         line-height: 1.4;
+      }
+
+      .vj-sm-showcase .hero-title {
+         font-family: "Anton", Impact, sans-serif;
+         font-size: clamp(4.2rem, 6.8vw, 6.4rem);
+         font-weight: 400;
+         line-height: 0.96;
+         letter-spacing: 0.01em;
+         text-transform: uppercase;
+         color: #ffffff;
+         margin: 0;
+         display: flex;
+         flex-direction: column;
+         align-items: flex-start;
+      }
+
+      .vj-sm-showcase .brand-accent {
+         position: relative;
+         color: #ff5500;
+         z-index: 1;
+         text-shadow: 0 0 32px rgba(255, 85, 0, 0.28);
+      }
+
+      .vj-sm-showcase .brand-accent::before {
+         content: "";
+         position: absolute;
+         inset: -6px -18px;
+         background: radial-gradient(ellipse at 45% 50%, rgba(255, 85, 0, 0.22), transparent 72%);
+         filter: blur(18px);
+         z-index: -1;
+         pointer-events: none;
+      }
+
+      .vj-sm-showcase .hero-desc {
+         font-family: "Inter", system-ui, -apple-system, sans-serif;
+         margin-top: 30px;
+         margin-bottom: 0;
+         font-size: 15px;
+         line-height: 1.7;
+         color: #848490;
+         max-width: 430px;
+      }
+
+      .vj-sm-showcase .hero-cards-stage {
+         flex: 0 1 680px;
+         width: 100%;
+         max-width: 680px;
+         margin-left: auto;
+      }
+
+      .vj-sm-showcase .cards-cluster {
+         display: flex;
+         flex-wrap: wrap;
+         justify-content: center;
+         align-items: center;
+         gap: 34px;
+      }
+
+      .vj-sm-showcase .card-float-wrap {
+         animation: vjFloatDrift var(--float-dur, 6s) ease-in-out infinite;
+         animation-delay: var(--float-delay, 0s);
+         will-change: transform;
+      }
+
+      .vj-sm-showcase .card-float-wrap:hover {
+         z-index: 20;
+      }
+
+      @keyframes vjFloatDrift {
+         0%, 100% {
+            transform: translate3d(0, 0, 0) rotate(var(--base-rot, 0deg));
+         }
+         25% {
+            transform: translate3d(var(--float-x, 4px), calc(var(--float-y, -9px) * 0.6), 0)
+               rotate(calc(var(--base-rot, 0deg) + 0.7deg));
+         }
+         50% {
+            transform: translate3d(calc(var(--float-x, 4px) * -0.6), var(--float-y, -9px), 0)
+               rotate(calc(var(--base-rot, 0deg) - 0.6deg));
+         }
+         75% {
+            transform: translate3d(calc(var(--float-x, 4px) * -0.8), calc(var(--float-y, -9px) * 0.35), 0)
+               rotate(calc(var(--base-rot, 0deg) + 0.4deg));
+         }
+      }
+
+      .vj-sm-showcase .social-card {
+         position: relative;
+         width: 196px;
+         min-height: 268px;
+         border-radius: 36px;
+         padding: 22px 18px;
+         background: linear-gradient(160deg, #13131a, #0b0b10);
+         border: 1px solid rgba(255, 255, 255, 0.09);
+         box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+         cursor: pointer;
+         overflow: hidden;
+         display: flex;
+         flex-direction: column;
+         text-align: left;
+      }
+
+      .vj-sm-showcase .social-card:hover {
+         transform: translateY(-6px) scale(1.03);
+         box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+      }
+
+      .vj-sm-showcase .card-inner-clip {
+         position: absolute;
+         inset: 0;
+         border-radius: inherit;
+         overflow: hidden;
+         pointer-events: none;
+         z-index: 1;
+      }
+
+      .vj-sm-showcase .inner-ai-glow {
+         position: absolute;
+         inset: 0;
+         border-radius: inherit;
+         padding: 7px;
+         background: conic-gradient(
+            from var(--ai-angle),
+            transparent 0deg,
+            var(--c1) 60deg,
+            var(--c2) 120deg,
+            transparent 200deg,
+            var(--c3) 280deg,
+            transparent 360deg
+         );
+         filter: blur(12px);
+         opacity: 0.25;
+         -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+         -webkit-mask-composite: xor;
+         mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+         mask-composite: exclude;
+         animation: vjSpinAiGlow 5.5s linear infinite;
+         transition: opacity 0.35s ease;
+      }
+
+      .vj-sm-showcase .social-card:hover .inner-ai-glow {
+         opacity: 0.42;
+      }
+
+      @keyframes vjSpinAiGlow {
+         to {
+            --ai-angle: 360deg;
+         }
+      }
+
+      .vj-sm-showcase .theme-instagram {
+         --c1: #f09433;
+         --c2: #dc2743;
+         --c3: #bc1888;
+         --icon-bg: linear-gradient(135deg, #f09433, #dc2743, #bc1888);
+      }
+
+      .vj-sm-showcase .theme-linkedin {
+         --c1: #0077b5;
+         --c2: #00a0dc;
+         --c3: #38bdf8;
+         --icon-bg: linear-gradient(135deg, #0077b5, #00a0dc);
+      }
+
+      .vj-sm-showcase .theme-facebook {
+         --c1: #1877f2;
+         --c2: #3b82f6;
+         --c3: #60a5fa;
+         --icon-bg: linear-gradient(135deg, #1877f2, #3b82f6);
+      }
+
+      .vj-sm-showcase .theme-x {
+         --c1: #ffffff;
+         --c2: #a1a1aa;
+         --c3: #71717a;
+         --icon-bg: linear-gradient(135deg, #27272a, #18181b);
+      }
+
+      .vj-sm-showcase .theme-youtube {
+         --c1: #ff0000;
+         --c2: #ff4d4d;
+         --c3: #b91c1c;
+         --icon-bg: linear-gradient(135deg, #ff0000, #dc2626);
+      }
+
+      .vj-sm-showcase .border-sparkle-svg {
+         position: absolute;
+         inset: 0;
+         width: 100%;
+         height: 100%;
+         border-radius: inherit;
+         overflow: hidden;
+         pointer-events: none;
+         z-index: 10;
+      }
+
+      .vj-sm-showcase .sparkle-star {
+         filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 6px rgba(224, 242, 254, 0.9));
+         animation: vjTwinkle 1.4s ease-in-out infinite;
+         transform-origin: center;
+      }
+
+      @keyframes vjTwinkle {
+         0%, 100% {
+            opacity: 0.85;
+            transform: scale(0.85);
+         }
+         50% {
+            opacity: 1;
+            transform: scale(1.15);
+         }
+      }
+
+      .vj-sm-showcase .card-content {
+         position: relative;
+         z-index: 2;
+         flex: 1;
+         display: flex;
+         flex-direction: column;
+      }
+
+      .vj-sm-showcase .card-top {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         margin-bottom: 18px;
+      }
+
+      .vj-sm-showcase .brand-icon {
+         width: 38px;
+         height: 38px;
+         border-radius: 9px;
+         background: var(--icon-bg);
+         display: grid;
+         place-items: center;
+         color: #fff;
+         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      }
+
+      .vj-sm-showcase .brand-icon svg {
+         width: 20px;
+         height: 20px;
+      }
+
+      .vj-sm-showcase .pill-badge {
+         font-size: 9.5px;
+         font-weight: 700;
+         letter-spacing: 0.08em;
+         padding: 4px 8px;
+         border-radius: 999px;
+         text-transform: uppercase;
+         line-height: 1.2;
+      }
+
+      .vj-sm-showcase .instagram-pill {
+         background: linear-gradient(90deg, #dc2743, #f09433);
+         color: #fff;
+      }
+
+      .vj-sm-showcase .live-blue {
+         background: rgba(56, 189, 248, 0.16);
+         color: #38bdf8;
+         border: 1px solid rgba(56, 189, 248, 0.35);
+      }
+
+      .vj-sm-showcase .live-red {
+         background: rgba(239, 68, 68, 0.2);
+         color: #f87171;
+         border: 1px solid rgba(239, 68, 68, 0.4);
+      }
+
+      .vj-sm-showcase .metric-label {
+         font-size: 10px;
+         font-weight: 600;
+         letter-spacing: 0.12em;
+         color: #94a3b8;
+         margin-bottom: 5px;
+         line-height: 1.2;
+      }
+
+      .vj-sm-showcase .metric-value {
+         font-size: 29px;
+         font-weight: 800;
+         letter-spacing: -0.02em;
+         line-height: 1.1;
+         color: #ffffff;
+         font-variant-numeric: tabular-nums;
+      }
+
+      .vj-sm-showcase .metric-sub {
+         font-size: 11px;
+         color: #71717a;
+         margin-top: 4px;
+         margin-bottom: auto;
+         line-height: 1.3;
+      }
+
+      .vj-sm-showcase .chart-box {
+         width: 100%;
+         height: 58px;
+         margin-top: 16px;
+         margin-bottom: 12px;
+      }
+
+      .vj-sm-showcase .growth-chart {
+         width: 100%;
+         height: 100%;
+         overflow: visible;
+      }
+
+      .vj-sm-showcase .chart-line {
+         fill: none;
+         stroke-width: 2.5;
+         stroke-linecap: round;
+         stroke-linejoin: round;
+      }
+
+      .vj-sm-showcase .chart-area {
+         opacity: 0;
+      }
+
+      .vj-sm-showcase .chart-dot {
+         opacity: 0;
+         transform: scale(0);
+         transform-box: fill-box;
+         transform-origin: center;
+      }
+
+      .vj-sm-showcase .mom-badge {
+         display: inline-flex;
+         align-items: center;
+         align-self: flex-start;
+         font-size: 11px;
+         font-weight: 600;
+         padding: 4px 10px;
+         border-radius: 999px;
+         background: rgba(16, 185, 129, 0.14);
+         color: #34d399;
+         border: 1px solid rgba(16, 185, 129, 0.28);
+         line-height: 1.2;
+      }
+
+      @media (max-width: 1200px) {
+         .vj-sm-showcase .hero-layout {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 56px;
+         }
+
+         .vj-sm-showcase .hero-copy {
+            flex: none;
+            max-width: 560px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+         }
+
+         .vj-sm-showcase .hero-title {
+            align-items: center;
+         }
+
+         .vj-sm-showcase .hero-cards-stage {
+            flex: none;
+            margin-left: 0;
+            max-width: 680px;
+         }
+      }
+
+      @media (max-width: 520px) {
+         .vj-sm-showcase {
+            margin: 32px auto 40px;
+            padding: 20px 0;
+         }
+
+         .vj-sm-showcase .hero-title {
+            font-size: 3.6rem;
+         }
+
+         .vj-sm-showcase .hero-desc {
+            font-size: 14px;
+            margin-top: 20px;
+         }
+
+         .vj-sm-showcase .cards-cluster {
+            gap: 20px;
+         }
+
+         .vj-sm-showcase .card-float-wrap {
+            width: calc(50% - 10px);
+            max-width: 185px;
+            --base-rot: 0deg !important;
+            --float-x: 2px !important;
+         }
+
+         .vj-sm-showcase .social-card {
+            width: 100%;
+            min-height: 246px;
+            border-radius: 30px;
+            padding: 18px 14px;
+         }
+
+         .vj-sm-showcase .metric-value {
+            font-size: 24px;
+         }
+      }
+
+      @media (max-width: 380px) {
+         .vj-sm-showcase .card-float-wrap {
+            width: 100%;
+            max-width: 230px;
+         }
+      }
    </style>
 
    <!-- HERO -->
@@ -230,6 +713,237 @@
          <h1 class="oit-title-revel text-white mb-3" style="font-size: 56px; font-weight: 900; line-height: 1.12; letter-spacing: -1.5px; max-width: 950px; margin: 0 auto;">
             ALGORITHMIC SOCIAL GROWTH & <br><span style="background: linear-gradient(90deg, #FFFFFF, #888888); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">ORGANIC HANDLE MANAGEMENT</span>
          </h1>
+
+         <!-- PROVIDED FLOATING SOCIAL CARDS HERO SHOWCASE -->
+         <section class="vj-sm-showcase" aria-label="Social Media Brand Growth Showcase">
+            <div class="hero-layout">
+
+               <!-- Left hero text section -->
+               <div class="hero-copy">
+                  <p class="hero-eyebrow">SOCIAL MEDIA MANAGEMENT &middot; AHMEDABAD</p>
+                  <h2 class="hero-title">
+                     <span>WE GROW</span>
+                     <span>YOUR</span>
+                     <span class="brand-accent">BRAND.</span>
+                  </h2>
+                  <p class="hero-desc">
+                     Strategic content, community building, and platform growth across Instagram,
+                     Facebook, LinkedIn, and beyond &mdash; all managed for you.
+                  </p>
+               </div>
+
+               <!-- Right floating cards section -->
+               <div class="hero-cards-stage">
+                  <div class="cards-cluster">
+
+                     <!-- Instagram -->
+                     <div class="card-float-wrap" style="--float-x: 4px; --float-y: -10px; --float-dur: 5.5s; --float-delay: 0s; --base-rot: -2deg;">
+                        <article class="social-card theme-instagram" data-sparkle-dur="5.2s">
+                           <div class="card-inner-clip">
+                              <div class="inner-ai-glow"></div>
+                           </div>
+                           <svg class="border-sparkle-svg" aria-hidden="true"></svg>
+
+                           <div class="card-content">
+                              <div class="card-top">
+                                 <div class="brand-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                       <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                       <circle cx="12" cy="12" r="4"></circle>
+                                       <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                                    </svg>
+                                 </div>
+                                 <span class="pill-badge instagram-pill">INSTAGRAM</span>
+                              </div>
+
+                              <div class="metric-label">FOLLOWERS</div>
+                              <div class="metric-value" data-target="124.8" data-decimals="1" data-suffix="K">0</div>
+                              <div class="metric-sub">+2.4K this week</div>
+
+                              <div class="chart-box">
+                                 <svg viewBox="0 0 200 54" class="growth-chart" preserveAspectRatio="none">
+                                    <defs>
+                                       <linearGradient id="grad-ig" x1="0" y1="0" x2="0" y2="1">
+                                          <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.35" />
+                                          <stop offset="100%" stop-color="#f43f5e" stop-opacity="0" />
+                                       </linearGradient>
+                                    </defs>
+                                    <path class="chart-area" d="M0,48 C35,44 55,22 95,28 C135,34 160,12 196,6 L196,54 L0,54 Z" fill="url(#grad-ig)" />
+                                    <path class="chart-line" d="M0,48 C35,44 55,22 95,28 C135,34 160,12 196,6" stroke="#f43f5e" />
+                                    <circle class="chart-dot" cx="196" cy="6" r="3.5" fill="#fff" stroke="#f43f5e" stroke-width="2" />
+                                 </svg>
+                              </div>
+                           </div>
+                        </article>
+                     </div>
+
+                     <!-- LinkedIn -->
+                     <div class="card-float-wrap" style="--float-x: -4px; --float-y: -9px; --float-dur: 6.2s; --float-delay: -1.4s; --base-rot: 2deg;">
+                        <article class="social-card theme-linkedin" data-sparkle-dur="5.8s">
+                           <div class="card-inner-clip">
+                              <div class="inner-ai-glow"></div>
+                           </div>
+                           <svg class="border-sparkle-svg" aria-hidden="true"></svg>
+
+                           <div class="card-content">
+                              <div class="card-top">
+                                 <div class="brand-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                       <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+                                    </svg>
+                                 </div>
+                                 <span class="pill-badge live-blue">LIVE</span>
+                              </div>
+
+                              <div class="metric-label">IMPRESSIONS</div>
+                              <div class="metric-value" data-target="84.2" data-decimals="1" data-suffix="K">0</div>
+                              <div class="metric-sub">B2B reach this month</div>
+
+                              <div class="chart-box">
+                                 <svg viewBox="0 0 200 54" class="growth-chart" preserveAspectRatio="none">
+                                    <defs>
+                                       <linearGradient id="grad-li" x1="0" y1="0" x2="0" y2="1">
+                                          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                                          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                                       </linearGradient>
+                                    </defs>
+                                    <path class="chart-area" d="M0,45 C40,42 75,32 115,24 C150,17 175,18 196,10 L196,54 L0,54 Z" fill="url(#grad-li)" />
+                                    <path class="chart-line" d="M0,45 C40,42 75,32 115,24 C150,17 175,18 196,10" stroke="#38bdf8" />
+                                    <circle class="chart-dot" cx="196" cy="10" r="3.5" fill="#fff" stroke="#38bdf8" stroke-width="2" />
+                                 </svg>
+                              </div>
+
+                              <div class="mom-badge">&uarr; 31.2% MoM</div>
+                           </div>
+                        </article>
+                     </div>
+
+                     <!-- Facebook -->
+                     <div class="card-float-wrap" style="--float-x: 4px; --float-y: 9px; --float-dur: 5.9s; --float-delay: -2.2s; --base-rot: -1.5deg;">
+                        <article class="social-card theme-facebook" data-sparkle-dur="5.5s">
+                           <div class="card-inner-clip">
+                              <div class="inner-ai-glow"></div>
+                           </div>
+                           <svg class="border-sparkle-svg" aria-hidden="true"></svg>
+
+                           <div class="card-content">
+                              <div class="card-top">
+                                 <div class="brand-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                       <path d="M13.5 21V13.2H16.1L16.5 10.2H13.5V8.3C13.5 7.4 13.8 6.8 15 6.8H16.6V4.1C16.3 4.1 15.3 4 14.2 4C11.8 4 10.2 5.4 10.2 8.1V10.2H7.6V13.2H10.2V21H13.5Z"/>
+                                    </svg>
+                                 </div>
+                              </div>
+
+                              <div class="metric-label">PAGE REACH</div>
+                              <div class="metric-value" data-target="1.2" data-decimals="1" data-suffix="M">0</div>
+                              <div class="metric-sub">Organic + Paid</div>
+
+                              <div class="chart-box">
+                                 <svg viewBox="0 0 200 54" class="growth-chart" preserveAspectRatio="none">
+                                    <defs>
+                                       <linearGradient id="grad-fb" x1="0" y1="0" x2="0" y2="1">
+                                          <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35" />
+                                          <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+                                       </linearGradient>
+                                    </defs>
+                                    <path class="chart-area" d="M0,44 C45,46 85,36 125,28 C158,21 178,16 196,8 L196,54 L0,54 Z" fill="url(#grad-fb)" />
+                                    <path class="chart-line" d="M0,44 C45,46 85,36 125,28 C158,21 178,16 196,8" stroke="#3b82f6" />
+                                    <circle class="chart-dot" cx="196" cy="8" r="3.5" fill="#fff" stroke="#3b82f6" stroke-width="2" />
+                                 </svg>
+                              </div>
+
+                              <div class="mom-badge">&uarr; 22.7% MoM</div>
+                           </div>
+                        </article>
+                     </div>
+
+                     <!-- X -->
+                     <div class="card-float-wrap" style="--float-x: -4px; --float-y: 8px; --float-dur: 5.1s; --float-delay: -0.9s; --base-rot: 1.5deg;">
+                        <article class="social-card theme-x" data-sparkle-dur="4.9s">
+                           <div class="card-inner-clip">
+                              <div class="inner-ai-glow"></div>
+                           </div>
+                           <svg class="border-sparkle-svg" aria-hidden="true"></svg>
+
+                           <div class="card-content">
+                              <div class="card-top">
+                                 <div class="brand-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                    </svg>
+                                 </div>
+                              </div>
+
+                              <div class="metric-label">ENGAGEMENTS</div>
+                              <div class="metric-value" data-target="38.5" data-decimals="1" data-suffix="K">0</div>
+                              <div class="metric-sub">Replies, likes, RTs</div>
+
+                              <div class="chart-box">
+                                 <svg viewBox="0 0 200 54" class="growth-chart" preserveAspectRatio="none">
+                                    <defs>
+                                       <linearGradient id="grad-x" x1="0" y1="0" x2="0" y2="1">
+                                          <stop offset="0%" stop-color="#e4e4e7" stop-opacity="0.28" />
+                                          <stop offset="100%" stop-color="#e4e4e7" stop-opacity="0" />
+                                       </linearGradient>
+                                    </defs>
+                                    <path class="chart-area" d="M0,42 C38,40 65,30 100,32 C135,34 165,18 196,12 L196,54 L0,54 Z" fill="url(#grad-x)" />
+                                    <path class="chart-line" d="M0,42 C38,40 65,30 100,32 C135,34 165,18 196,12" stroke="#e4e4e7" />
+                                    <circle class="chart-dot" cx="196" cy="12" r="3.5" fill="#fff" stroke="#a1a1aa" stroke-width="2" />
+                                 </svg>
+                              </div>
+
+                              <div class="mom-badge">&uarr; 12.9% MoM</div>
+                           </div>
+                        </article>
+                     </div>
+
+                     <!-- YouTube -->
+                     <div class="card-float-wrap" style="--float-x: 4px; --float-y: -9px; --float-dur: 6.5s; --float-delay: -3s; --base-rot: 2deg;">
+                        <article class="social-card theme-youtube" data-sparkle-dur="5.6s">
+                           <div class="card-inner-clip">
+                              <div class="inner-ai-glow"></div>
+                           </div>
+                           <svg class="border-sparkle-svg" aria-hidden="true"></svg>
+
+                           <div class="card-content">
+                              <div class="card-top">
+                                 <div class="brand-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                       <path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.95C18.15 5.6 12 5.6 12 5.6s-6.15 0-7.86.45A2.75 2.75 0 0 0 2.2 8.001C1.75 9.72 1.75 12 1.75 12s0 2.28.45 3.999a2.75 2.75 0 0 0 1.94 1.95c1.71.45 7.86.45 7.86.45s6.15 0 7.86-.45a2.75 2.75 0 0 0 1.94-1.95c.45-1.719.45-3.999.45-3.999s0-2.28-.45-3.999ZM9.95 14.85V9.15L15.1 12l-5.15 2.85Z"/>
+                                    </svg>
+                                 </div>
+                                 <span class="pill-badge live-red">LIVE</span>
+                              </div>
+
+                              <div class="metric-label">WATCH HOURS</div>
+                              <div class="metric-value" data-target="14.8" data-decimals="1" data-suffix="K">0</div>
+                              <div class="metric-sub">Avg 4.2 min/view</div>
+
+                              <div class="chart-box">
+                                 <svg viewBox="0 0 200 54" class="growth-chart" preserveAspectRatio="none">
+                                    <defs>
+                                       <linearGradient id="grad-yt" x1="0" y1="0" x2="0" y2="1">
+                                          <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35" />
+                                          <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+                                       </linearGradient>
+                                    </defs>
+                                    <path class="chart-area" d="M0,46 C42,45 80,35 118,30 C152,25 174,15 196,7 L196,54 L0,54 Z" fill="url(#grad-yt)" />
+                                    <path class="chart-line" d="M0,46 C42,45 80,35 118,30 C152,25 174,15 196,7" stroke="#ef4444" />
+                                    <circle class="chart-dot" cx="196" cy="7" r="3.5" fill="#fff" stroke="#ef4444" stroke-width="2" />
+                                 </svg>
+                              </div>
+
+                              <div class="mom-badge">&uarr; 44.1% MoM</div>
+                           </div>
+                        </article>
+                     </div>
+
+                  </div>
+               </div>
+
+            </div>
+         </section>
 
          <p class="fade-anim mx-auto" data-delay="0.2" style="max-width: 740px; font-size: 17px; color: #999999; line-height: 1.7; margin-bottom: 45px !important;">
             Full-service social media management: daily viral reels, aesthetic grid curation, community engagement, and strategic content calendars that turn followers into brand advocates.
@@ -495,6 +1209,182 @@
    <script src="../../assets/js/ordain-it.js"></script>
    <script src="../../assets/js/nice-select.js"></script>
    <script src="../../assets/js/script.js"></script>
+   <script>
+      (function () {
+         function initSocialCards() {
+            const cards = document.querySelectorAll(".vj-sm-showcase .social-card");
+            if (!cards.length) return;
+
+            function buildBorderSparkle(card) {
+               const svg = card.querySelector(".border-sparkle-svg");
+               if (!svg) return;
+
+               const w = card.clientWidth;
+               const h = card.clientHeight;
+               if (!w || !h) return;
+
+               const pad = 1.5;
+               const cssRadius = parseFloat(getComputedStyle(card).borderTopLeftRadius) || 28;
+               const r = Math.max(4, cssRadius - pad);
+               const dur = card.dataset.sparkleDur || "5.5s";
+               const perimeter = Math.round(2 * (w + h));
+
+               const pathD = [
+                  `M ${pad + r},${pad}`,
+                  `H ${w - pad - r}`,
+                  `A ${r},${r} 0 0 1 ${w - pad},${pad + r}`,
+                  `V ${h - pad - r}`,
+                  `A ${r},${r} 0 0 1 ${w - pad - r},${h - pad}`,
+                  `H ${pad + r}`,
+                  `A ${r},${r} 0 0 1 ${pad},${h - pad - r}`,
+                  `V ${pad + r}`,
+                  `A ${r},${r} 0 0 1 ${pad + r},${pad}`,
+                  "Z"
+               ].join(" ");
+
+               svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+               svg.innerHTML = `
+                  <path
+                     d="${pathD}"
+                     fill="none"
+                     stroke="rgba(255, 255, 255, 0.6)"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-dasharray="32 ${perimeter}"
+                     style="filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.85));"
+                  >
+                     <animate
+                        attributeName="stroke-dashoffset"
+                        from="${perimeter + 32}"
+                        to="32"
+                        dur="${dur}"
+                        repeatCount="indefinite"
+                     />
+                  </path>
+
+                  <g>
+                     <g class="sparkle-star">
+                        <path d="M 0,-5.5 Q 0,0 5.5,0 Q 0,0 0,5.5 Q 0,0 -5.5,0 Q 0,0 0,-5.5 Z" fill="#ffffff" />
+                        <circle cx="0" cy="0" r="1.4" fill="#ffffff" />
+                     </g>
+                     <animateMotion dur="${dur}" repeatCount="indefinite" path="${pathD}" />
+                  </g>
+               `;
+            }
+
+            function resetCardStats(card, animateOut) {
+               const valueEl = card.querySelector(".metric-value");
+               const line = card.querySelector(".chart-line");
+               const area = card.querySelector(".chart-area");
+               const dot = card.querySelector(".chart-dot");
+
+               if (valueEl) {
+                  if (valueEl._rafId) cancelAnimationFrame(valueEl._rafId);
+                  valueEl.textContent = "0";
+               }
+
+               if (line) {
+                  const length = line.getTotalLength();
+                  line.style.transition = animateOut ? "stroke-dashoffset 0.35s ease" : "none";
+                  line.style.strokeDasharray = `${length}`;
+                  line.style.strokeDashoffset = `${length}`;
+               }
+
+               if (area) {
+                  area.style.transition = animateOut ? "opacity 0.25s ease" : "none";
+                  area.style.opacity = "0";
+               }
+
+               if (dot) {
+                  dot.style.transition = animateOut ? "opacity 0.2s ease, transform 0.2s ease" : "none";
+                  dot.style.opacity = "0";
+                  dot.style.transform = "scale(0)";
+               }
+            }
+
+            function animateCount(el) {
+               const target = parseFloat(el.dataset.target);
+               const decimals = parseInt(el.dataset.decimals || "0", 10);
+               const suffix = el.dataset.suffix || "";
+               const duration = 850;
+
+               if (el._rafId) cancelAnimationFrame(el._rafId);
+               const startTime = performance.now();
+
+               function step(now) {
+                  const progress = Math.min((now - startTime) / duration, 1);
+                  const eased = 1 - Math.pow(1 - progress, 3);
+                  el.textContent = (target * eased).toFixed(decimals) + suffix;
+
+                  if (progress < 1) {
+                     el._rafId = requestAnimationFrame(step);
+                  } else {
+                     el.textContent = target.toFixed(decimals) + suffix;
+                  }
+               }
+
+               el._rafId = requestAnimationFrame(step);
+            }
+
+            function animateChart(card) {
+               const line = card.querySelector(".chart-line");
+               const area = card.querySelector(".chart-area");
+               const dot = card.querySelector(".chart-dot");
+               if (!line) return;
+
+               const length = line.getTotalLength();
+               line.style.transition = "none";
+               line.style.strokeDasharray = `${length}`;
+               line.style.strokeDashoffset = `${length}`;
+               void line.getBoundingClientRect();
+
+               line.style.transition = "stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1)";
+               line.style.strokeDashoffset = "0";
+
+               if (area) {
+                  area.style.transition = "opacity 0.7s ease 0.2s";
+                  area.style.opacity = "1";
+               }
+
+               if (dot) {
+                  dot.style.transition =
+                     "transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s, opacity 0.25s ease 0.7s";
+                  dot.style.opacity = "1";
+                  dot.style.transform = "scale(1)";
+               }
+            }
+
+            const resizeObserver =
+               typeof ResizeObserver !== "undefined"
+                  ? new ResizeObserver((entries) => {
+                       entries.forEach((entry) => buildBorderSparkle(entry.target));
+                    })
+                  : null;
+
+            cards.forEach((card) => {
+               buildBorderSparkle(card);
+               resetCardStats(card, false);
+               if (resizeObserver) resizeObserver.observe(card);
+
+               card.addEventListener("mouseenter", () => {
+                  const valueEl = card.querySelector(".metric-value");
+                  if (valueEl) animateCount(valueEl);
+                  animateChart(card);
+               });
+
+               card.addEventListener("mouseleave", () => {
+                  resetCardStats(card, true);
+               });
+            });
+         }
+
+         if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initSocialCards);
+         } else {
+            initSocialCards();
+         }
+      })();
+   </script>
 
 </body>
 
