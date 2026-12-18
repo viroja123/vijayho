@@ -7948,4 +7948,88 @@ input[type=color] {
   opacity: 1;
 }
 
+/* Shared WhatsApp Water-Wave Fill CTA Button */
+.vj-btn-whatsapp {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.35s ease, border-color 0.35s ease, box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.vj-btn-whatsapp .vj-btn-wa-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vj-btn-whatsapp .vj-wa-icon {
+  color: #25D366;
+  transition: color 0.35s ease;
+}
+
+.vj-btn-whatsapp .vj-wave-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vj-btn-whatsapp .vj-wave-liquid {
+  position: absolute;
+  left: 50%;
+  top: 165%;
+  width: 420px;
+  height: 420px;
+  margin-left: -210px;
+  border-radius: 42% 46% 40% 44%;
+  background: linear-gradient(180deg, #25D366 0%, #16a34a 100%);
+  opacity: 0;
+  transform: rotate(0deg);
+  transition: top 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  animation: vjWaveSpin 3.6s linear infinite;
+}
+
+.vj-btn-whatsapp .vj-wave-liquid.vj-wave-back {
+  border-radius: 45% 40% 44% 41%;
+  background: rgba(37, 211, 102, 0.55);
+  animation: vjWaveSpin 5s linear infinite reverse;
+  transition: top 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+@keyframes vjWaveSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.vj-btn-whatsapp:hover {
+  color: #FFFFFF !important;
+  border-color: rgba(37, 211, 102, 0.9);
+  box-shadow: 0 12px 32px rgba(37, 211, 102, 0.34);
+  transform: translateY(-2px);
+}
+
+.vj-btn-whatsapp:hover .vj-wa-icon {
+  color: #FFFFFF;
+}
+
+.vj-btn-whatsapp:hover .vj-wave-liquid {
+  opacity: 1;
+  top: -65px;
+}
+
+.vj-btn-whatsapp:hover .vj-wave-liquid.vj-wave-back {
+  opacity: 1;
+  top: -72px;
+}
+
 /*# sourceMappingURL=reak.css.map */

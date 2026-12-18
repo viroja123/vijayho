@@ -608,14 +608,15 @@
                .vj-btn-whatsapp .vj-wave-liquid {
                   position: absolute;
                   left: 50%;
-                  top: 115%;
+                  top: 165%;
                   width: 420px;
                   height: 420px;
                   margin-left: -210px;
                   border-radius: 42% 46% 40% 44%;
                   background: linear-gradient(180deg, #25D366 0%, #16a34a 100%);
+                  opacity: 0;
                   transform: rotate(0deg);
-                  transition: top 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+                  transition: top 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
                   animation: vjWaveSpin 3.6s linear infinite;
                }
 
@@ -623,7 +624,7 @@
                   border-radius: 45% 40% 44% 41%;
                   background: rgba(37, 211, 102, 0.55);
                   animation: vjWaveSpin 5s linear infinite reverse;
-                  transition: top 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+                  transition: top 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
                }
 
                @keyframes vjWaveSpin {
@@ -648,10 +649,12 @@
                }
 
                .vj-btn-whatsapp:hover .vj-wave-liquid {
+                  opacity: 1;
                   top: -65px;
                }
 
                .vj-btn-whatsapp:hover .vj-wave-liquid.vj-wave-back {
+                  opacity: 1;
                   top: -72px;
                }
 
