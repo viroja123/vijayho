@@ -1356,9 +1356,9 @@ input[type=color] {
   position: absolute;
   top: 100%;
   left: 0;
-  width: 230px;
+  width: 310px;
   text-align: left;
-  padding: 30px 0;
+  padding: 24px 0;
   opacity: 0;
   visibility: hidden;
   transition: 0.3s;
@@ -1381,14 +1381,14 @@ input[type=color] {
 .oit-header-menu nav ul li .submenu li {
   list-style: none;
   display: block;
-  padding: 0 30px;
+  padding: 0 26px;
 }
 .oit-header-menu nav ul li .submenu li:not(:last-child) {
   margin-bottom: 5px;
 }
 .oit-header-menu nav ul li .submenu li a {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13.5px;
   position: relative;
   display: inline-block;
   letter-spacing: 0.2px;
