@@ -68,28 +68,33 @@
 
       <!-- header area start -->
       <style>
-         .oit-header-menu-2 > nav > ul {
+         .oit-header-menu-2>nav>ul {
             display: flex !important;
             align-items: center !important;
             flex-wrap: nowrap !important;
             white-space: nowrap !important;
          }
-         .oit-header-menu-2 > nav > ul > li {
+
+         .oit-header-menu-2>nav>ul>li {
             margin: 0 13px !important;
             white-space: nowrap !important;
          }
-         .oit-header-menu-2 > nav > ul > li > a {
+
+         .oit-header-menu-2>nav>ul>li>a {
             font-size: 14.5px !important;
             white-space: nowrap !important;
          }
+
          @media (min-width: 1200px) and (max-width: 1400px) {
-            .oit-header-menu-2 > nav > ul > li {
+            .oit-header-menu-2>nav>ul>li {
                margin: 0 9px !important;
             }
-            .oit-header-menu-2 > nav > ul > li > a {
+
+            .oit-header-menu-2>nav>ul>li>a {
                font-size: 13.5px !important;
             }
          }
+
          .oit-header-action {
             margin-left: 20px !important;
          }
@@ -99,7 +104,8 @@
             <div class="row align-items-center">
                <div class="col-xxl-2 col-xl-2 col-lg-3 col-md-4 col-4">
                   <div class="oit-header-logo">
-                     <a href="index-5-dark.html"><img data-width="200" src="../../assets/img/logo/logo-white.png" alt="Vijayho"></a>
+                     <a href="index-5-dark.html"><img data-width="200" src="../../assets/img/logo/logo-white.png"
+                           alt="Vijayho"></a>
                   </div>
                </div>
                <div class="col-xxl-10 col-xl-10 col-lg-9 col-md-8 col-8">
@@ -190,694 +196,858 @@
    <div id="smooth-wrapper">
       <div id="smooth-content">
 
-         
-<main>
-   <style>
-      @keyframes crFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-      @keyframes crPulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
-      .vj-cr-partner { animation: crFloat 4.5s ease-in-out infinite; display: inline-flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.15); padding: 12px 26px; border-radius: 50px; }
-      .vj-cr-radar { width: 10px; height: 10px; background: #FFFFFF; border-radius: 50%; display: inline-block; animation: crPulse 2s infinite; }
-      .vj-cr-card {
-         background: rgba(255,255,255,0.025);
-         border: 1px solid rgba(255,255,255,0.09);
-         border-radius: 18px;
-         padding: 24px 10px 20px;
-         min-height: 118px;
-         height: 100%;
-         display: flex;
-         flex-direction: column;
-         justify-content: flex-start;
-         align-items: center;
-         text-align: center;
-         transition: all 0.3s ease;
-      }
-      .vj-cr-card:hover { transform: translateY(-5px); border-color: rgba(255, 115, 29, 0.5); background: rgba(255, 115, 29, 0.06); }
 
-      /* Split Hero & 4-Column Alternating Orange Shape Loop */
-      .vj-gd-hero {
-         background: radial-gradient(circle at 22% 28%, rgba(255, 85, 0, 0.12) 0%, #18141f 32%, #0D0D0D 82%);
-         padding-top: 175px;
-         padding-bottom: 110px;
-         overflow: hidden;
-      }
+         <main>
+            <style>
+               @keyframes crFloat {
 
-      .vj-gd-hero-left {
-         text-align: center;
-         display: flex;
-         flex-direction: column;
-         align-items: center;
-      }
+                  0%,
+                  100% {
+                     transform: translateY(0);
+                  }
 
-      .vj-gd-title {
-         text-align: center;
-         margin: 0 auto 18px;
-      }
+                  50% {
+                     transform: translateY(-7px);
+                  }
+               }
 
-      .vj-gd-desc {
-         text-align: center;
-         margin: 0 auto 36px;
-      }
+               @keyframes crPulse {
+                  0% {
+                     transform: scale(0.95);
+                     box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+                  }
 
-      .vj-gd-counters {
-         width: 100%;
-         max-width: 620px;
-         margin: 0 auto 38px;
-      }
+                  70% {
+                     transform: scale(1);
+                     box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+                  }
 
-      .vj-gd-cta-row {
-         justify-content: center;
-      }
+                  100% {
+                     transform: scale(0.95);
+                     box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+                  }
+               }
 
-      .vj-gd-marquee-stage {
-         position: relative;
-         height: 580px;
-         overflow: hidden;
-         -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000000 12%, #000000 88%, transparent 100%);
-         mask-image: linear-gradient(to bottom, transparent 0%, #000000 12%, #000000 88%, transparent 100%);
-      }
+               .vj-cr-partner {
+                  animation: crFloat 4.5s ease-in-out infinite;
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 14px;
+                  background: rgba(255, 255, 255, 0.04);
+                  border: 1px solid rgba(255, 255, 255, 0.15);
+                  padding: 12px 26px;
+                  border-radius: 50px;
+               }
 
-      .vj-gd-marquee-stage::before {
-         content: "";
-         position: absolute;
-         inset: 10% 8%;
-         background: radial-gradient(circle at 50% 50%, rgba(255, 98, 0, 0.16), transparent 70%);
-         filter: blur(36px);
-         pointer-events: none;
-         z-index: 0;
-      }
+               .vj-cr-radar {
+                  width: 10px;
+                  height: 10px;
+                  background: #FFFFFF;
+                  border-radius: 50%;
+                  display: inline-block;
+                  animation: crPulse 2s infinite;
+               }
 
-      .vj-gd-marquee-grid {
-         position: relative;
-         z-index: 1;
-         display: grid;
-         grid-template-columns: repeat(4, minmax(0, 1fr));
-         gap: 14px;
-         height: 100%;
-         align-items: start;
-      }
+               .vj-cr-card {
+                  background: rgba(255, 255, 255, 0.025);
+                  border: 1px solid rgba(255, 255, 255, 0.09);
+                  border-radius: 18px;
+                  padding: 24px 10px 20px;
+                  min-height: 118px;
+                  height: 100%;
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: flex-start;
+                  align-items: center;
+                  text-align: center;
+                  transition: all 0.3s ease;
+               }
 
-      .vj-gd-col {
-         overflow: hidden;
-         height: 100%;
-      }
+               .vj-cr-card:hover {
+                  transform: translateY(-5px);
+                  border-color: rgba(255, 115, 29, 0.5);
+                  background: rgba(255, 115, 29, 0.06);
+               }
 
-      .vj-gd-track {
-         display: flex;
-         flex-direction: column;
-         gap: 14px;
-         padding-bottom: 14px;
-         will-change: transform;
-      }
+               /* Split Hero & 4-Column Alternating Orange Shape Loop */
+               .vj-gd-hero {
+                  background: radial-gradient(circle at 22% 28%, rgba(255, 85, 0, 0.12) 0%, #18141f 32%, #0D0D0D 82%);
+                  padding-top: 175px;
+                  padding-bottom: 110px;
+                  overflow: hidden;
+               }
 
-      .vj-gd-col-up .vj-gd-track {
-         animation: vjGdScrollUp var(--col-dur, 22s) linear infinite;
-      }
+               .vj-gd-hero-left {
+                  text-align: center;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+               }
 
-      .vj-gd-col-down .vj-gd-track {
-         animation: vjGdScrollDown var(--col-dur, 24s) linear infinite;
-      }
+               .vj-gd-title {
+                  text-align: center;
+                  margin: 0 auto 18px;
+               }
 
-      .vj-gd-col:hover .vj-gd-track {
-         animation-play-state: paused;
-      }
+               .vj-gd-desc {
+                  text-align: center;
+                  margin: 0 auto 36px;
+               }
 
-      @keyframes vjGdScrollUp {
-         0% { transform: translate3d(0, 0, 0); }
-         100% { transform: translate3d(0, -50%, 0); }
-      }
+               .vj-gd-counters {
+                  width: 100%;
+                  max-width: 620px;
+                  margin: 0 auto 38px;
+               }
 
-      @keyframes vjGdScrollDown {
-         0% { transform: translate3d(0, -50%, 0); }
-         100% { transform: translate3d(0, 0, 0); }
-      }
+               .vj-gd-cta-row {
+                  justify-content: center;
+               }
 
-      .vj-gd-shape-card {
-         position: relative;
-         width: 100%;
-         border-radius: 18px;
-         background: linear-gradient(160deg, #161219 0%, #0d0b10 100%);
-         border: 1px solid rgba(255, 115, 29, 0.22);
-         box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 0 28px rgba(255, 95, 0, 0.06);
-         overflow: hidden;
-         flex-shrink: 0;
-         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-      }
+               .vj-gd-marquee-stage {
+                  position: relative;
+                  height: 580px;
+                  overflow: hidden;
+                  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000000 12%, #000000 88%, transparent 100%);
+                  mask-image: linear-gradient(to bottom, transparent 0%, #000000 12%, #000000 88%, transparent 100%);
+               }
 
-      .vj-gd-shape-card:hover {
-         transform: scale(1.03);
-         border-color: rgba(255, 138, 43, 0.65);
-         box-shadow: 0 18px 40px rgba(255, 85, 0, 0.18), inset 0 0 32px rgba(255, 115, 29, 0.14);
-      }
+               .vj-gd-marquee-stage::before {
+                  content: "";
+                  position: absolute;
+                  inset: 10% 8%;
+                  background: radial-gradient(circle at 50% 50%, rgba(255, 98, 0, 0.16), transparent 70%);
+                  filter: blur(36px);
+                  pointer-events: none;
+                  z-index: 0;
+               }
 
-      .vj-gd-shape-card.is-tall {
-         height: 196px;
-      }
+               .vj-gd-marquee-grid {
+                  position: relative;
+                  z-index: 1;
+                  display: grid;
+                  grid-template-columns: repeat(4, minmax(0, 1fr));
+                  gap: 14px;
+                  height: 100%;
+                  align-items: start;
+               }
 
-      .vj-gd-shape-card.is-mid {
-         height: 154px;
-      }
+               .vj-gd-col {
+                  overflow: hidden;
+                  height: 100%;
+               }
 
-      .vj-gd-shape-card.is-compact {
-         height: 132px;
-      }
+               .vj-gd-track {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 14px;
+                  padding-bottom: 14px;
+                  will-change: transform;
+               }
 
-      .vj-gd-shape-card svg {
-         width: 100%;
-         height: 100%;
-         display: block;
-      }
+               .vj-gd-col-up .vj-gd-track {
+                  animation: vjGdScrollUp var(--col-dur, 22s) linear infinite;
+               }
 
-      @media (max-width: 991px) {
-         .vj-gd-hero {
-            padding-top: 150px;
-            padding-bottom: 85px;
-         }
+               .vj-gd-col-down .vj-gd-track {
+                  animation: vjGdScrollDown var(--col-dur, 24s) linear infinite;
+               }
 
-         .vj-gd-hero-left {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-         }
+               .vj-gd-col:hover .vj-gd-track {
+                  animation-play-state: paused;
+               }
 
-         .vj-gd-hero-left .vj-gd-title,
-         .vj-gd-hero-left .vj-gd-desc {
-            text-align: center !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
-         }
+               @keyframes vjGdScrollUp {
+                  0% {
+                     transform: translate3d(0, 0, 0);
+                  }
 
-         .vj-gd-hero-left .vj-gd-cta-row {
-            justify-content: center !important;
-         }
+                  100% {
+                     transform: translate3d(0, -50%, 0);
+                  }
+               }
 
-         .vj-gd-marquee-stage {
-            height: 460px;
-         }
-      }
+               @keyframes vjGdScrollDown {
+                  0% {
+                     transform: translate3d(0, -50%, 0);
+                  }
 
-      @media (max-width: 575px) {
-         .vj-gd-marquee-stage {
-            height: 360px;
-         }
+                  100% {
+                     transform: translate3d(0, 0, 0);
+                  }
+               }
 
-         .vj-gd-marquee-grid {
-            gap: 10px;
-         }
+               .vj-gd-shape-card {
+                  position: relative;
+                  width: 100%;
+                  border-radius: 18px;
+                  background: linear-gradient(160deg, #161219 0%, #0d0b10 100%);
+                  border: 1px solid rgba(255, 115, 29, 0.22);
+                  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 0 28px rgba(255, 95, 0, 0.06);
+                  overflow: hidden;
+                  flex-shrink: 0;
+                  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+               }
 
-         .vj-gd-track {
-            gap: 10px;
-            padding-bottom: 10px;
-         }
+               .vj-gd-shape-card:hover {
+                  transform: scale(1.03);
+                  border-color: rgba(255, 138, 43, 0.65);
+                  box-shadow: 0 18px 40px rgba(255, 85, 0, 0.18), inset 0 0 32px rgba(255, 115, 29, 0.14);
+               }
 
-         .vj-gd-shape-card {
-            border-radius: 14px;
-         }
+               .vj-gd-shape-card.is-tall {
+                  height: 196px;
+               }
 
-         .vj-gd-shape-card.is-tall {
-            height: 136px;
-         }
+               .vj-gd-shape-card.is-mid {
+                  height: 154px;
+               }
 
-         .vj-gd-shape-card.is-mid {
-            height: 108px;
-         }
+               .vj-gd-shape-card.is-compact {
+                  height: 132px;
+               }
 
-         .vj-gd-shape-card.is-compact {
-            height: 92px;
-         }
-      }
+               .vj-gd-shape-card svg {
+                  width: 100%;
+                  height: 100%;
+                  display: block;
+               }
 
-      @media (prefers-reduced-motion: reduce) {
-         .vj-gd-track {
-            animation: none !important;
-         }
-      }
-   </style>
+               @media (max-width: 991px) {
+                  .vj-gd-hero {
+                     padding-top: 150px;
+                     padding-bottom: 85px;
+                  }
 
-   <!-- HERO -->
-   <div class="vj-gd-hero position-relative">
-      <div class="container position-relative" style="z-index: 2;">
-         <div class="row align-items-center g-5">
-            <!-- Left Hero Copy (Centered within Left Column) -->
-            <div class="col-xl-6 col-lg-6 vj-gd-hero-left">
-               <div class="d-inline-flex align-items-center gap-2 mb-4 px-3 py-1" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px;">
-                  <a href="index-5-dark.html" style="color: #AAA; font-size: 12px; text-decoration: none;">Home</a>
-                  <span style="color: #666; font-size: 11px;">/</span>
-                  <a href="creative-services-dark.html" style="color: #AAA; font-size: 12px; text-decoration: none;">Creative Services</a>
-                  <span style="color: #666; font-size: 11px;">/</span>
-                  <span style="color: #FFF; font-size: 12px; font-weight: 600;">Graphic &amp; Ad Design</span>
-               </div>
+                  .vj-gd-hero-left {
+                     text-align: center;
+                     display: flex;
+                     flex-direction: column;
+                     align-items: center;
+                  }
 
-               <div class="mb-4">
-                  <div class="vj-cr-partner">
-                     <i class="fas fa-camera-retro" style="font-size: 20px; color: #FFF;"></i>
-                     <div class="text-start">
-                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #888; font-weight: 700;">VIJAYHO CREATIVE STUDIO</div>
-                        <div style="font-size: 15px; font-weight: 700; color: #FFF; line-height: 1.1;">4K Commercial Production</div>
-                     </div>
-                     <div style="width: 1px; height: 26px; background: rgba(255,255,255,0.15); margin: 0 4px;"></div>
-                     <div class="d-flex align-items-center gap-2">
-                        <span class="vj-cr-radar"></span>
-                        <span style="font-size: 12px; color: #CCC; font-weight: 600;">Studio Active</span>
-                     </div>
-                  </div>
-               </div>
+                  .vj-gd-hero-left .vj-gd-title,
+                  .vj-gd-hero-left .vj-gd-desc {
+                     text-align: center !important;
+                     margin-left: auto !important;
+                     margin-right: auto !important;
+                  }
 
-               <h1 class="text-white vj-gd-title" style="font-size: clamp(2.35rem, 3.6vw, 3.35rem); font-weight: 900; line-height: 1.12; letter-spacing: -1.3px; max-width: 640px;">
-                  HIGH-CLICKTHROUGH <br><span style="background: linear-gradient(90deg, #FFFFFF 0%, #A3A3A3 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">GRAPHIC &amp; AD DESIGN</span>
-               </h1>
+                  .vj-gd-hero-left .vj-gd-cta-row {
+                     justify-content: center !important;
+                  }
 
-               <p class="vj-gd-desc" style="max-width: 560px; font-size: 16px; color: #A1A1AA; line-height: 1.72;">
-                  Conversion-engineered ad creatives, luxury packaging, promotional brochures, and digital hoardings designed to stop the scroll and establish prestige.
-               </p>
+                  .vj-gd-marquee-stage {
+                     height: 460px;
+                  }
+               }
 
-               <!-- 4 Counters -->
-               <div class="row g-3 justify-content-center vj-gd-counters">
-                  <div class="col-6 col-sm-3">
-                     <div class="vj-cr-card">
-                        <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">4.2%</div>
-                        <div style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">Average Banner CTR</div>
-                     </div>
-                  </div>
-                  <div class="col-6 col-sm-3">
-                     <div class="vj-cr-card">
-                        <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">2,500+</div>
-                        <div style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">Creatives Delivered</div>
-                     </div>
-                  </div>
-                  <div class="col-6 col-sm-3">
-                     <div class="vj-cr-card">
-                        <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">100%</div>
-                        <div style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">Vector &amp; Print Ready</div>
-                     </div>
-                  </div>
-                  <div class="col-6 col-sm-3">
-                     <div class="vj-cr-card">
-                        <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">24h</div>
-                        <div style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">Design Turnaround</div>
-                     </div>
-                  </div>
-               </div>
+               @media (max-width: 575px) {
+                  .vj-gd-marquee-stage {
+                     height: 360px;
+                  }
 
-               <div class="d-flex flex-wrap justify-content-center gap-3 vj-gd-cta-row">
-                  <a href="contact-v1-dark.html" class="d-inline-flex align-items-center gap-2 px-5 py-3" style="background: #FFFFFF; color: #000; font-weight: 700; border-radius: 30px; text-decoration: none; font-size: 15px; box-shadow: 0 10px 30px rgba(255,255,255,0.25);">
-                     <span>Request Design Portfolio</span>
-                     <i class="fas fa-arrow-right"></i>
-                  </a>
-                  <a href="https://wa.me/917990506528?text=I%27m%20interested%20in%20Graphic%20%26%20Ad%20Design" target="_blank" rel="noopener noreferrer" class="vj-btn-whatsapp d-inline-flex align-items-center justify-content-center px-4 py-3">
-                     <span class="vj-wave-fill" aria-hidden="true">
-                        <span class="vj-wave-liquid vj-wave-back"></span>
-                        <span class="vj-wave-liquid"></span>
-                     </span>
-                     <span class="vj-btn-wa-content">
-                        <i class="fab fa-whatsapp vj-wa-icon"></i>
-                        <span>Instant WhatsApp Chat</span>
-                     </span>
-                  </a>
-               </div>
-            </div>
+                  .vj-gd-marquee-grid {
+                     gap: 10px;
+                  }
 
-            <!-- Right 4-Column Alternating Infinite Shape Loop -->
-            <div class="col-xl-6 col-lg-6">
-               <div class="vj-gd-marquee-stage" aria-label="Abstract orange graphic design shape showcase">
-                  <div class="vj-gd-marquee-grid">
+                  .vj-gd-track {
+                     gap: 10px;
+                     padding-bottom: 10px;
+                  }
 
-                     <!-- Column 1: Upward -->
-                     <div class="vj-gd-col vj-gd-col-up" style="--col-dur: 21s;">
-                        <div class="vj-gd-track">
-                           <div class="vj-gd-shape-card is-tall">
-                              <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
-                                 <defs>
-                                    <radialGradient id="gdAura1" cx="50%" cy="45%" r="55%">
-                                       <stop offset="0%" stop-color="#ff6a00" stop-opacity="0.45" />
-                                       <stop offset="100%" stop-color="#ff5500" stop-opacity="0" />
-                                    </radialGradient>
-                                    <linearGradient id="gdOrange1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                       <stop offset="0%" stop-color="#ff9f43" />
-                                       <stop offset="100%" stop-color="#ea580c" />
-                                    </linearGradient>
-                                 </defs>
-                                 <rect width="180" height="220" fill="url(#gdAura1)" />
-                                 <circle cx="90" cy="105" r="64" fill="none" stroke="#ff7a1a" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6" />
-                                 <path d="M 30,150 A 60,60 0 0 1 150,150 Z" fill="url(#gdOrange1)" opacity="0.9" />
-                                 <path d="M 52,150 A 38,38 0 0 1 128,150 Z" fill="#141018" />
-                                 <circle cx="90" cy="72" r="22" fill="#ff5500" />
-                                 <circle cx="90" cy="72" r="9" fill="#fed7aa" />
-                              </svg>
+                  .vj-gd-shape-card {
+                     border-radius: 14px;
+                  }
+
+                  .vj-gd-shape-card.is-tall {
+                     height: 136px;
+                  }
+
+                  .vj-gd-shape-card.is-mid {
+                     height: 108px;
+                  }
+
+                  .vj-gd-shape-card.is-compact {
+                     height: 92px;
+                  }
+               }
+
+               @media (prefers-reduced-motion: reduce) {
+                  .vj-gd-track {
+                     animation: none !important;
+                  }
+               }
+            </style>
+
+            <!-- HERO -->
+            <div class="vj-gd-hero position-relative">
+               <div class="container position-relative" style="z-index: 2;">
+                  <div class="row align-items-center g-5">
+                     <!-- Left Hero Copy (Centered within Left Column) -->
+                     <div class="col-xl-6 col-lg-6 vj-gd-hero-left">
+                        <div class="d-inline-flex align-items-center gap-2 mb-4 px-3 py-1"
+                           style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px;">
+                           <a href="index-5-dark.html"
+                              style="color: #AAA; font-size: 12px; text-decoration: none;">Home</a>
+                           <span style="color: #666; font-size: 11px;">/</span>
+                           <a href="creative-services-dark.html"
+                              style="color: #AAA; font-size: 12px; text-decoration: none;">Creative Services</a>
+                           <span style="color: #666; font-size: 11px;">/</span>
+                           <span style="color: #FFF; font-size: 12px; font-weight: 600;">Graphic &amp; Ad Design</span>
+                        </div>
+
+                        <div class="mb-4">
+                           <div class="vj-cr-partner">
+                              <i class="fas fa-camera-retro" style="font-size: 20px; color: #FFF;"></i>
+                              <div class="text-start">
+                                 <div
+                                    style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #888; font-weight: 700;">
+                                    VIJAYHO CREATIVE STUDIO</div>
+                                 <div style="font-size: 15px; font-weight: 700; color: #FFF; line-height: 1.1;">4K
+                                    Commercial Production</div>
+                              </div>
+                              <div style="width: 1px; height: 26px; background: rgba(255,255,255,0.15); margin: 0 4px;">
+                              </div>
+                              <div class="d-flex align-items-center gap-2">
+                                 <span class="vj-cr-radar"></span>
+                                 <span style="font-size: 12px; color: #CCC; font-weight: 600;">Studio Active</span>
+                              </div>
                            </div>
-                           <div class="vj-gd-shape-card is-mid">
-                              <svg viewBox="0 0 180 170" preserveAspectRatio="xMidYMid slice">
-                                 <defs>
-                                    <linearGradient id="gdRib1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                       <stop offset="0%" stop-color="#fb923c" />
-                                       <stop offset="100%" stop-color="#c2410c" />
-                                    </linearGradient>
-                                 </defs>
-                                 <path d="M -10,120 Q 55,40 115,95 T 195,35" fill="none" stroke="url(#gdRib1)" stroke-width="26" stroke-linecap="round" opacity="0.88" />
-                                 <path d="M -10,150 Q 65,75 125,125 T 195,70" fill="none" stroke="#ff5500" stroke-width="12" stroke-linecap="round" opacity="0.55" />
-                                 <circle cx="38" cy="40" r="8" fill="#fdba74" />
-                                 <circle cx="144" cy="130" r="14" fill="#ff7a1a" opacity="0.35" />
-                              </svg>
+                        </div>
+
+                        <h1 class="text-white vj-gd-title"
+                           style="font-size: clamp(2.35rem, 3.6vw, 3.35rem); font-weight: 900; line-height: 1.12; letter-spacing: -1.3px; max-width: 640px;">
+                           HIGH-CLICKTHROUGH <br><span
+                              style="background: linear-gradient(90deg, #FFFFFF 0%, #A3A3A3 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">GRAPHIC
+                              &amp; AD DESIGN</span>
+                        </h1>
+
+                        <p class="vj-gd-desc"
+                           style="max-width: 560px; font-size: 16px; color: #A1A1AA; line-height: 1.72;">
+                           Conversion-engineered ad creatives, luxury packaging, promotional brochures, and digital
+                           hoardings designed to stop the scroll and establish prestige.
+                        </p>
+
+                        <!-- 4 Counters -->
+                        <div class="row g-3 justify-content-center vj-gd-counters">
+                           <div class="col-6 col-sm-3">
+                              <div class="vj-cr-card">
+                                 <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">
+                                    4.2%</div>
+                                 <div
+                                    style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">
+                                    Average Banner CTR</div>
+                              </div>
                            </div>
-                           <div class="vj-gd-shape-card is-tall">
-                              <svg viewBox="0 0 180 210" preserveAspectRatio="xMidYMid slice">
-                                 <polygon points="90,26 146,84 90,142 34,84" fill="#ff5500" opacity="0.88" />
-                                 <polygon points="90,62 146,120 90,178 34,120" fill="#fb923c" opacity="0.45" />
-                                 <polygon points="90,82 128,120 90,158 52,120" fill="none" stroke="#fed7aa" stroke-width="2" />
-                                 <circle cx="90" cy="84" r="10" fill="#fff7ed" opacity="0.9" />
-                              </svg>
+                           <div class="col-6 col-sm-3">
+                              <div class="vj-cr-card">
+                                 <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">
+                                    2,500+</div>
+                                 <div
+                                    style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">
+                                    Creatives Delivered</div>
+                              </div>
                            </div>
-                           <!-- Duplicate Set for Seamless Loop -->
-                           <div class="vj-gd-shape-card is-tall" aria-hidden="true">
-                              <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
-                                 <rect width="180" height="220" fill="url(#gdAura1)" />
-                                 <circle cx="90" cy="105" r="64" fill="none" stroke="#ff7a1a" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6" />
-                                 <path d="M 30,150 A 60,60 0 0 1 150,150 Z" fill="url(#gdOrange1)" opacity="0.9" />
-                                 <path d="M 52,150 A 38,38 0 0 1 128,150 Z" fill="#141018" />
-                                 <circle cx="90" cy="72" r="22" fill="#ff5500" />
-                                 <circle cx="90" cy="72" r="9" fill="#fed7aa" />
-                              </svg>
+                           <div class="col-6 col-sm-3">
+                              <div class="vj-cr-card">
+                                 <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">
+                                    100%</div>
+                                 <div
+                                    style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">
+                                    Vector &amp; Print Ready</div>
+                              </div>
                            </div>
-                           <div class="vj-gd-shape-card is-mid" aria-hidden="true">
-                              <svg viewBox="0 0 180 170" preserveAspectRatio="xMidYMid slice">
-                                 <path d="M -10,120 Q 55,40 115,95 T 195,35" fill="none" stroke="url(#gdRib1)" stroke-width="26" stroke-linecap="round" opacity="0.88" />
-                                 <path d="M -10,150 Q 65,75 125,125 T 195,70" fill="none" stroke="#ff5500" stroke-width="12" stroke-linecap="round" opacity="0.55" />
-                                 <circle cx="38" cy="40" r="8" fill="#fdba74" />
-                                 <circle cx="144" cy="130" r="14" fill="#ff7a1a" opacity="0.35" />
-                              </svg>
+                           <div class="col-6 col-sm-3">
+                              <div class="vj-cr-card">
+                                 <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">
+                                    24h</div>
+                                 <div
+                                    style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">
+                                    Design Turnaround</div>
+                              </div>
                            </div>
-                           <div class="vj-gd-shape-card is-tall" aria-hidden="true">
-                              <svg viewBox="0 0 180 210" preserveAspectRatio="xMidYMid slice">
-                                 <polygon points="90,26 146,84 90,142 34,84" fill="#ff5500" opacity="0.88" />
-                                 <polygon points="90,62 146,120 90,178 34,120" fill="#fb923c" opacity="0.45" />
-                                 <polygon points="90,82 128,120 90,158 52,120" fill="none" stroke="#fed7aa" stroke-width="2" />
-                                 <circle cx="90" cy="84" r="10" fill="#fff7ed" opacity="0.9" />
-                              </svg>
-                           </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-center gap-3 vj-gd-cta-row">
+                           <a href="contact-v1-dark.html" class="d-inline-flex align-items-center gap-2 px-5 py-3"
+                              style="background: #FFFFFF; color: #000; font-weight: 700; border-radius: 30px; text-decoration: none; font-size: 15px; box-shadow: 0 10px 30px rgba(255,255,255,0.25);">
+                              <span>Request Design Portfolio</span>
+                              <i class="fas fa-arrow-right"></i>
+                           </a>
+                           <a href="https://wa.me/917990506528?text=I%27m%20interested%20in%20Graphic%20%26%20Ad%20Design"
+                              target="_blank" rel="noopener noreferrer"
+                              class="vj-btn-whatsapp d-inline-flex align-items-center justify-content-center px-4 py-3">
+                              <span class="vj-wave-fill" aria-hidden="true">
+                                 <span class="vj-wave-liquid vj-wave-back"></span>
+                                 <span class="vj-wave-liquid"></span>
+                              </span>
+                              <span class="vj-btn-wa-content">
+                                 <i class="fab fa-whatsapp vj-wa-icon"></i>
+                                 <span>Instant WhatsApp Chat</span>
+                              </span>
+                           </a>
                         </div>
                      </div>
 
-                     <!-- Column 2: Downward -->
-                     <div class="vj-gd-col vj-gd-col-down" style="--col-dur: 25s;">
-                        <div class="vj-gd-track">
-                           <div class="vj-gd-shape-card is-mid">
-                              <svg viewBox="0 0 180 175" preserveAspectRatio="xMidYMid slice">
-                                 <defs>
-                                    <linearGradient id="gdPill2" x1="0%" y1="0%" x2="0%" y2="100%">
-                                       <stop offset="0%" stop-color="#fdba74" />
-                                       <stop offset="100%" stop-color="#f97316" />
-                                    </linearGradient>
-                                 </defs>
-                                 <rect x="26" y="28" width="54" height="118" rx="27" fill="url(#gdPill2)" opacity="0.92" />
-                                 <rect x="96" y="28" width="54" height="54" rx="27" fill="#ff5500" opacity="0.75" />
-                                 <rect x="96" y="92" width="54" height="54" rx="14" fill="none" stroke="#fb923c" stroke-width="3" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-tall">
-                              <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
-                                 <defs>
-                                    <linearGradient id="gdWave2" x1="0%" y1="0%" x2="100%" y2="100%">
-                                       <stop offset="0%" stop-color="#ff7a1a" stop-opacity="0.95" />
-                                       <stop offset="100%" stop-color="#9a3412" stop-opacity="0.85" />
-                                    </linearGradient>
-                                 </defs>
-                                 <path d="M0,120 C45,85 85,155 180,100 L180,220 L0,220 Z" fill="url(#gdWave2)" />
-                                 <path d="M0,155 C55,125 110,185 180,140 L180,220 L0,220 Z" fill="#ff5500" opacity="0.65" />
-                                 <circle cx="122" cy="64" r="28" fill="#fb923c" opacity="0.85" />
-                                 <circle cx="66" cy="54" r="12" fill="#fed7aa" opacity="0.65" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-compact">
-                              <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
-                                 <polygon points="90,22 142,50 90,78 38,50" fill="#fdba74" />
-                                 <polygon points="38,50 90,78 90,126 38,98" fill="#f97316" />
-                                 <polygon points="142,50 90,78 90,126 142,98" fill="#c2410c" />
-                              </svg>
-                           </div>
-                           <!-- Duplicate Set for Seamless Loop -->
-                           <div class="vj-gd-shape-card is-mid" aria-hidden="true">
-                              <svg viewBox="0 0 180 175" preserveAspectRatio="xMidYMid slice">
-                                 <rect x="26" y="28" width="54" height="118" rx="27" fill="url(#gdPill2)" opacity="0.92" />
-                                 <rect x="96" y="28" width="54" height="54" rx="27" fill="#ff5500" opacity="0.75" />
-                                 <rect x="96" y="92" width="54" height="54" rx="14" fill="none" stroke="#fb923c" stroke-width="3" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-tall" aria-hidden="true">
-                              <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
-                                 <path d="M0,120 C45,85 85,155 180,100 L180,220 L0,220 Z" fill="url(#gdWave2)" />
-                                 <path d="M0,155 C55,125 110,185 180,140 L180,220 L0,220 Z" fill="#ff5500" opacity="0.65" />
-                                 <circle cx="122" cy="64" r="28" fill="#fb923c" opacity="0.85" />
-                                 <circle cx="66" cy="54" r="12" fill="#fed7aa" opacity="0.65" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-compact" aria-hidden="true">
-                              <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
-                                 <polygon points="90,22 142,50 90,78 38,50" fill="#fdba74" />
-                                 <polygon points="38,50 90,78 90,126 38,98" fill="#f97316" />
-                                 <polygon points="142,50 90,78 90,126 142,98" fill="#c2410c" />
-                              </svg>
+                     <!-- Right 4-Column Alternating Infinite Shape Loop -->
+                     <div class="col-xl-6 col-lg-6">
+                        <div class="vj-gd-marquee-stage" aria-label="Abstract orange graphic design shape showcase">
+                           <div class="vj-gd-marquee-grid">
+
+                              <!-- Column 1: Upward -->
+                              <div class="vj-gd-col vj-gd-col-up" style="--col-dur: 21s;">
+                                 <div class="vj-gd-track">
+                                    <div class="vj-gd-shape-card is-tall">
+                                       <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
+                                          <defs>
+                                             <radialGradient id="gdAura1" cx="50%" cy="45%" r="55%">
+                                                <stop offset="0%" stop-color="#ff6a00" stop-opacity="0.45" />
+                                                <stop offset="100%" stop-color="#ff5500" stop-opacity="0" />
+                                             </radialGradient>
+                                             <linearGradient id="gdOrange1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#ff9f43" />
+                                                <stop offset="100%" stop-color="#ea580c" />
+                                             </linearGradient>
+                                          </defs>
+                                          <rect width="180" height="220" fill="url(#gdAura1)" />
+                                          <circle cx="90" cy="105" r="64" fill="none" stroke="#ff7a1a"
+                                             stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6" />
+                                          <path d="M 30,150 A 60,60 0 0 1 150,150 Z" fill="url(#gdOrange1)"
+                                             opacity="0.9" />
+                                          <path d="M 52,150 A 38,38 0 0 1 128,150 Z" fill="#141018" />
+                                          <circle cx="90" cy="72" r="22" fill="#ff5500" />
+                                          <circle cx="90" cy="72" r="9" fill="#fed7aa" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-mid">
+                                       <svg viewBox="0 0 180 170" preserveAspectRatio="xMidYMid slice">
+                                          <defs>
+                                             <linearGradient id="gdRib1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#fb923c" />
+                                                <stop offset="100%" stop-color="#c2410c" />
+                                             </linearGradient>
+                                          </defs>
+                                          <path d="M -10,120 Q 55,40 115,95 T 195,35" fill="none" stroke="url(#gdRib1)"
+                                             stroke-width="26" stroke-linecap="round" opacity="0.88" />
+                                          <path d="M -10,150 Q 65,75 125,125 T 195,70" fill="none" stroke="#ff5500"
+                                             stroke-width="12" stroke-linecap="round" opacity="0.55" />
+                                          <circle cx="38" cy="40" r="8" fill="#fdba74" />
+                                          <circle cx="144" cy="130" r="14" fill="#ff7a1a" opacity="0.35" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-tall">
+                                       <svg viewBox="0 0 180 210" preserveAspectRatio="xMidYMid slice">
+                                          <polygon points="90,26 146,84 90,142 34,84" fill="#ff5500" opacity="0.88" />
+                                          <polygon points="90,62 146,120 90,178 34,120" fill="#fb923c" opacity="0.45" />
+                                          <polygon points="90,82 128,120 90,158 52,120" fill="none" stroke="#fed7aa"
+                                             stroke-width="2" />
+                                          <circle cx="90" cy="84" r="10" fill="#fff7ed" opacity="0.9" />
+                                       </svg>
+                                    </div>
+                                    <!-- Duplicate Set for Seamless Loop -->
+                                    <div class="vj-gd-shape-card is-tall" aria-hidden="true">
+                                       <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
+                                          <rect width="180" height="220" fill="url(#gdAura1)" />
+                                          <circle cx="90" cy="105" r="64" fill="none" stroke="#ff7a1a"
+                                             stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6" />
+                                          <path d="M 30,150 A 60,60 0 0 1 150,150 Z" fill="url(#gdOrange1)"
+                                             opacity="0.9" />
+                                          <path d="M 52,150 A 38,38 0 0 1 128,150 Z" fill="#141018" />
+                                          <circle cx="90" cy="72" r="22" fill="#ff5500" />
+                                          <circle cx="90" cy="72" r="9" fill="#fed7aa" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-mid" aria-hidden="true">
+                                       <svg viewBox="0 0 180 170" preserveAspectRatio="xMidYMid slice">
+                                          <path d="M -10,120 Q 55,40 115,95 T 195,35" fill="none" stroke="url(#gdRib1)"
+                                             stroke-width="26" stroke-linecap="round" opacity="0.88" />
+                                          <path d="M -10,150 Q 65,75 125,125 T 195,70" fill="none" stroke="#ff5500"
+                                             stroke-width="12" stroke-linecap="round" opacity="0.55" />
+                                          <circle cx="38" cy="40" r="8" fill="#fdba74" />
+                                          <circle cx="144" cy="130" r="14" fill="#ff7a1a" opacity="0.35" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-tall" aria-hidden="true">
+                                       <svg viewBox="0 0 180 210" preserveAspectRatio="xMidYMid slice">
+                                          <polygon points="90,26 146,84 90,142 34,84" fill="#ff5500" opacity="0.88" />
+                                          <polygon points="90,62 146,120 90,178 34,120" fill="#fb923c" opacity="0.45" />
+                                          <polygon points="90,82 128,120 90,158 52,120" fill="none" stroke="#fed7aa"
+                                             stroke-width="2" />
+                                          <circle cx="90" cy="84" r="10" fill="#fff7ed" opacity="0.9" />
+                                       </svg>
+                                    </div>
+                                 </div>
+                              </div>
+
+                              <!-- Column 2: Downward -->
+                              <div class="vj-gd-col vj-gd-col-down" style="--col-dur: 25s;">
+                                 <div class="vj-gd-track">
+                                    <div class="vj-gd-shape-card is-mid">
+                                       <svg viewBox="0 0 180 175" preserveAspectRatio="xMidYMid slice">
+                                          <defs>
+                                             <linearGradient id="gdPill2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" stop-color="#fdba74" />
+                                                <stop offset="100%" stop-color="#f97316" />
+                                             </linearGradient>
+                                          </defs>
+                                          <rect x="26" y="28" width="54" height="118" rx="27" fill="url(#gdPill2)"
+                                             opacity="0.92" />
+                                          <rect x="96" y="28" width="54" height="54" rx="27" fill="#ff5500"
+                                             opacity="0.75" />
+                                          <rect x="96" y="92" width="54" height="54" rx="14" fill="none"
+                                             stroke="#fb923c" stroke-width="3" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-tall">
+                                       <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
+                                          <defs>
+                                             <linearGradient id="gdWave2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#ff7a1a" stop-opacity="0.95" />
+                                                <stop offset="100%" stop-color="#9a3412" stop-opacity="0.85" />
+                                             </linearGradient>
+                                          </defs>
+                                          <path d="M0,120 C45,85 85,155 180,100 L180,220 L0,220 Z"
+                                             fill="url(#gdWave2)" />
+                                          <path d="M0,155 C55,125 110,185 180,140 L180,220 L0,220 Z" fill="#ff5500"
+                                             opacity="0.65" />
+                                          <circle cx="122" cy="64" r="28" fill="#fb923c" opacity="0.85" />
+                                          <circle cx="66" cy="54" r="12" fill="#fed7aa" opacity="0.65" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-compact">
+                                       <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
+                                          <polygon points="90,22 142,50 90,78 38,50" fill="#fdba74" />
+                                          <polygon points="38,50 90,78 90,126 38,98" fill="#f97316" />
+                                          <polygon points="142,50 90,78 90,126 142,98" fill="#c2410c" />
+                                       </svg>
+                                    </div>
+                                    <!-- Duplicate Set for Seamless Loop -->
+                                    <div class="vj-gd-shape-card is-mid" aria-hidden="true">
+                                       <svg viewBox="0 0 180 175" preserveAspectRatio="xMidYMid slice">
+                                          <rect x="26" y="28" width="54" height="118" rx="27" fill="url(#gdPill2)"
+                                             opacity="0.92" />
+                                          <rect x="96" y="28" width="54" height="54" rx="27" fill="#ff5500"
+                                             opacity="0.75" />
+                                          <rect x="96" y="92" width="54" height="54" rx="14" fill="none"
+                                             stroke="#fb923c" stroke-width="3" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-tall" aria-hidden="true">
+                                       <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
+                                          <path d="M0,120 C45,85 85,155 180,100 L180,220 L0,220 Z"
+                                             fill="url(#gdWave2)" />
+                                          <path d="M0,155 C55,125 110,185 180,140 L180,220 L0,220 Z" fill="#ff5500"
+                                             opacity="0.65" />
+                                          <circle cx="122" cy="64" r="28" fill="#fb923c" opacity="0.85" />
+                                          <circle cx="66" cy="54" r="12" fill="#fed7aa" opacity="0.65" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-compact" aria-hidden="true">
+                                       <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
+                                          <polygon points="90,22 142,50 90,78 38,50" fill="#fdba74" />
+                                          <polygon points="38,50 90,78 90,126 38,98" fill="#f97316" />
+                                          <polygon points="142,50 90,78 90,126 142,98" fill="#c2410c" />
+                                       </svg>
+                                    </div>
+                                 </div>
+                              </div>
+
+                              <!-- Column 3: Upward -->
+                              <div class="vj-gd-col vj-gd-col-up" style="--col-dur: 23s;">
+                                 <div class="vj-gd-track">
+                                    <div class="vj-gd-shape-card is-tall">
+                                       <svg viewBox="0 0 180 215" preserveAspectRatio="xMidYMid slice">
+                                          <defs>
+                                             <radialGradient id="gdBurst3" cx="50%" cy="50%" r="50%">
+                                                <stop offset="0%" stop-color="#ff8800" stop-opacity="0.48" />
+                                                <stop offset="100%" stop-color="#ff5500" stop-opacity="0" />
+                                             </radialGradient>
+                                          </defs>
+                                          <rect width="180" height="215" fill="url(#gdBurst3)" />
+                                          <path d="M90,32 Q95,100 158,107 Q95,114 90,182 Q85,114 22,107 Q85,100 90,32 Z"
+                                             fill="#ff6a00" />
+                                          <circle cx="90" cy="107" r="24" fill="none" stroke="#fed7aa"
+                                             stroke-width="2" />
+                                          <circle cx="90" cy="107" r="9" fill="#fff7ed" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-compact">
+                                       <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
+                                          <rect x="24" y="20" width="132" height="105" rx="22" fill="none"
+                                             stroke="#ea580c" stroke-width="2.5" />
+                                          <rect x="42" y="34" width="96" height="77" rx="16" fill="none"
+                                             stroke="#fb923c" stroke-width="2.5" />
+                                          <rect x="62" y="50" width="56" height="45" rx="10" fill="#ff5500"
+                                             opacity="0.9" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-tall">
+                                       <svg viewBox="0 0 180 215" preserveAspectRatio="xMidYMid slice">
+                                          <path d="M 28,36 A 62,62 0 0 1 90,98 L 28,98 Z" fill="#fb923c" />
+                                          <path d="M 152,98 A 62,62 0 0 1 90,36 L 90,98 Z" fill="#ea580c" />
+                                          <path d="M 28,112 A 62,62 0 0 0 90,174 L 90,112 Z" fill="#ff5500"
+                                             opacity="0.85" />
+                                          <circle cx="122" cy="144" r="30" fill="#fdba74" opacity="0.9" />
+                                       </svg>
+                                    </div>
+                                    <!-- Duplicate Set for Seamless Loop -->
+                                    <div class="vj-gd-shape-card is-tall" aria-hidden="true">
+                                       <svg viewBox="0 0 180 215" preserveAspectRatio="xMidYMid slice">
+                                          <rect width="180" height="215" fill="url(#gdBurst3)" />
+                                          <path d="M90,32 Q95,100 158,107 Q95,114 90,182 Q85,114 22,107 Q85,100 90,32 Z"
+                                             fill="#ff6a00" />
+                                          <circle cx="90" cy="107" r="24" fill="none" stroke="#fed7aa"
+                                             stroke-width="2" />
+                                          <circle cx="90" cy="107" r="9" fill="#fff7ed" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-compact" aria-hidden="true">
+                                       <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
+                                          <rect x="24" y="20" width="132" height="105" rx="22" fill="none"
+                                             stroke="#ea580c" stroke-width="2.5" />
+                                          <rect x="42" y="34" width="96" height="77" rx="16" fill="none"
+                                             stroke="#fb923c" stroke-width="2.5" />
+                                          <rect x="62" y="50" width="56" height="45" rx="10" fill="#ff5500"
+                                             opacity="0.9" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-tall" aria-hidden="true">
+                                       <svg viewBox="0 0 180 215" preserveAspectRatio="xMidYMid slice">
+                                          <path d="M 28,36 A 62,62 0 0 1 90,98 L 28,98 Z" fill="#fb923c" />
+                                          <path d="M 152,98 A 62,62 0 0 1 90,36 L 90,98 Z" fill="#ea580c" />
+                                          <path d="M 28,112 A 62,62 0 0 0 90,174 L 90,112 Z" fill="#ff5500"
+                                             opacity="0.85" />
+                                          <circle cx="122" cy="144" r="30" fill="#fdba74" opacity="0.9" />
+                                       </svg>
+                                    </div>
+                                 </div>
+                              </div>
+
+                              <!-- Column 4: Downward -->
+                              <div class="vj-gd-col vj-gd-col-down" style="--col-dur: 27s;">
+                                 <div class="vj-gd-track">
+                                    <div class="vj-gd-shape-card is-compact">
+                                       <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
+                                          <rect x="26" y="76" width="24" height="44" rx="8" fill="#ea580c" />
+                                          <rect x="60" y="58" width="24" height="62" rx="8" fill="#f97316" />
+                                          <rect x="94" y="40" width="24" height="80" rx="8" fill="#fb923c" />
+                                          <rect x="128" y="24" width="24" height="96" rx="8" fill="#fdba74" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-tall">
+                                       <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
+                                          <defs>
+                                             <linearGradient id="gdLoop4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#fed7aa" />
+                                                <stop offset="50%" stop-color="#ff6a00" />
+                                                <stop offset="100%" stop-color="#9a3412" />
+                                             </linearGradient>
+                                          </defs>
+                                          <path d="M 38,44 C 130,44 130,110 90,110 C 50,110 50,176 142,176" fill="none"
+                                             stroke="url(#gdLoop4)" stroke-width="18" stroke-linecap="round" />
+                                          <circle cx="42" cy="44" r="14" fill="#ff7a1a" />
+                                          <circle cx="138" cy="176" r="14" fill="#fdba74" />
+                                          <circle cx="130" cy="64" r="18" fill="#ff5500" opacity="0.28" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-mid">
+                                       <svg viewBox="0 0 180 170" preserveAspectRatio="xMidYMid slice">
+                                          <circle cx="56" cy="58" r="28" fill="#ff5500" />
+                                          <polygon points="104,30 152,86 104,86" fill="#fdba74" />
+                                          <rect x="28" y="100" width="60" height="44" rx="12" fill="#fb923c"
+                                             opacity="0.75" />
+                                          <circle cx="128" cy="122" r="22" fill="none" stroke="#ff7a1a"
+                                             stroke-width="4" />
+                                       </svg>
+                                    </div>
+                                    <!-- Duplicate Set for Seamless Loop -->
+                                    <div class="vj-gd-shape-card is-compact" aria-hidden="true">
+                                       <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
+                                          <rect x="26" y="76" width="24" height="44" rx="8" fill="#ea580c" />
+                                          <rect x="60" y="58" width="24" height="62" rx="8" fill="#f97316" />
+                                          <rect x="94" y="40" width="24" height="80" rx="8" fill="#fb923c" />
+                                          <rect x="128" y="24" width="24" height="96" rx="8" fill="#fdba74" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-tall" aria-hidden="true">
+                                       <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
+                                          <path d="M 38,44 C 130,44 130,110 90,110 C 50,110 50,176 142,176" fill="none"
+                                             stroke="url(#gdLoop4)" stroke-width="18" stroke-linecap="round" />
+                                          <circle cx="42" cy="44" r="14" fill="#ff7a1a" />
+                                          <circle cx="138" cy="176" r="14" fill="#fdba74" />
+                                          <circle cx="130" cy="64" r="18" fill="#ff5500" opacity="0.28" />
+                                       </svg>
+                                    </div>
+                                    <div class="vj-gd-shape-card is-mid" aria-hidden="true">
+                                       <svg viewBox="0 0 180 170" preserveAspectRatio="xMidYMid slice">
+                                          <circle cx="56" cy="58" r="28" fill="#ff5500" />
+                                          <polygon points="104,30 152,86 104,86" fill="#fdba74" />
+                                          <rect x="28" y="100" width="60" height="44" rx="12" fill="#fb923c"
+                                             opacity="0.75" />
+                                          <circle cx="128" cy="122" r="22" fill="none" stroke="#ff7a1a"
+                                             stroke-width="4" />
+                                       </svg>
+                                    </div>
+                                 </div>
+                              </div>
+
                            </div>
                         </div>
                      </div>
+                  </div>
+               </div>
+            </div>
 
-                     <!-- Column 3: Upward -->
-                     <div class="vj-gd-col vj-gd-col-up" style="--col-dur: 23s;">
-                        <div class="vj-gd-track">
-                           <div class="vj-gd-shape-card is-tall">
-                              <svg viewBox="0 0 180 215" preserveAspectRatio="xMidYMid slice">
-                                 <defs>
-                                    <radialGradient id="gdBurst3" cx="50%" cy="50%" r="50%">
-                                       <stop offset="0%" stop-color="#ff8800" stop-opacity="0.48" />
-                                       <stop offset="100%" stop-color="#ff5500" stop-opacity="0" />
-                                    </radialGradient>
-                                 </defs>
-                                 <rect width="180" height="215" fill="url(#gdBurst3)" />
-                                 <path d="M90,32 Q95,100 158,107 Q95,114 90,182 Q85,114 22,107 Q85,100 90,32 Z" fill="#ff6a00" />
-                                 <circle cx="90" cy="107" r="24" fill="none" stroke="#fed7aa" stroke-width="2" />
-                                 <circle cx="90" cy="107" r="9" fill="#fff7ed" />
-                              </svg>
+            <!-- SHOWCASE SECTION -->
+            <div class="py-5"
+               style="background: #0B0D11; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
+               <div class="container py-4">
+                  <div class="text-center mb-5">
+                     <span class="text-uppercase"
+                        style="font-size: 12px; letter-spacing: 2px; color: #777; font-weight: 700;">PRODUCTION
+                        EXCELLENCE</span>
+                     <h2 class="oit-title-revel text-white mt-1" style="font-size: 40px; font-weight: 800;">High-Impact
+                        Design Showcase</h2>
+                     <p style="color: #888; max-width: 600px; margin: 0 auto; font-size: 15px;">Typography, visual
+                        hierarchy, and color psychology crafted to convert viewers into customers.</p>
+                  </div>
+
+                  <div class="p-4 p-lg-5 mx-auto"
+                     style="max-width: 1000px; background: #11141B; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.7);">
+                     <div class="row g-4 align-items-center">
+                        <div class="col-lg-6">
+                           <div class="p-4"
+                              style="background: #090B0E; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px;">
+                              <div class="d-flex align-items-center justify-content-between mb-3 pb-2"
+                                 style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                 <span class="text-white fw-bold"><i
+                                       class="fas fa-play-circle text-white me-2"></i>Studio Deliverables</span>
+                                 <span class="badge" style="background: rgba(34,197,94,0.15); color: #22C55E;">Cinema
+                                    Quality</span>
+                              </div>
+                              <ul class="list-unstyled mb-0" style="color: #AAA; font-size: 13px; line-height: 2;">
+                                 <li><i class="fas fa-check text-white me-2"></i>Custom scriptwriting with psychology
+                                    hooks</li>
+                                 <li><i class="fas fa-check text-white me-2"></i>Cinema 4K lighting & professional
+                                    studio setup</li>
+                                 <li><i class="fas fa-check text-white me-2"></i>Fast 48-hour sprint delivery</li>
+                                 <li><i class="fas fa-check text-white me-2"></i>Optimized for Meta & YouTube algorithms
+                                 </li>
+                              </ul>
                            </div>
-                           <div class="vj-gd-shape-card is-compact">
-                              <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
-                                 <rect x="24" y="20" width="132" height="105" rx="22" fill="none" stroke="#ea580c" stroke-width="2.5" />
-                                 <rect x="42" y="34" width="96" height="77" rx="16" fill="none" stroke="#fb923c" stroke-width="2.5" />
-                                 <rect x="62" y="50" width="56" height="45" rx="10" fill="#ff5500" opacity="0.9" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-tall">
-                              <svg viewBox="0 0 180 215" preserveAspectRatio="xMidYMid slice">
-                                 <path d="M 28,36 A 62,62 0 0 1 90,98 L 28,98 Z" fill="#fb923c" />
-                                 <path d="M 152,98 A 62,62 0 0 1 90,36 L 90,98 Z" fill="#ea580c" />
-                                 <path d="M 28,112 A 62,62 0 0 0 90,174 L 90,112 Z" fill="#ff5500" opacity="0.85" />
-                                 <circle cx="122" cy="144" r="30" fill="#fdba74" opacity="0.9" />
-                              </svg>
-                           </div>
-                           <!-- Duplicate Set for Seamless Loop -->
-                           <div class="vj-gd-shape-card is-tall" aria-hidden="true">
-                              <svg viewBox="0 0 180 215" preserveAspectRatio="xMidYMid slice">
-                                 <rect width="180" height="215" fill="url(#gdBurst3)" />
-                                 <path d="M90,32 Q95,100 158,107 Q95,114 90,182 Q85,114 22,107 Q85,100 90,32 Z" fill="#ff6a00" />
-                                 <circle cx="90" cy="107" r="24" fill="none" stroke="#fed7aa" stroke-width="2" />
-                                 <circle cx="90" cy="107" r="9" fill="#fff7ed" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-compact" aria-hidden="true">
-                              <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
-                                 <rect x="24" y="20" width="132" height="105" rx="22" fill="none" stroke="#ea580c" stroke-width="2.5" />
-                                 <rect x="42" y="34" width="96" height="77" rx="16" fill="none" stroke="#fb923c" stroke-width="2.5" />
-                                 <rect x="62" y="50" width="56" height="45" rx="10" fill="#ff5500" opacity="0.9" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-tall" aria-hidden="true">
-                              <svg viewBox="0 0 180 215" preserveAspectRatio="xMidYMid slice">
-                                 <path d="M 28,36 A 62,62 0 0 1 90,98 L 28,98 Z" fill="#fb923c" />
-                                 <path d="M 152,98 A 62,62 0 0 1 90,36 L 90,98 Z" fill="#ea580c" />
-                                 <path d="M 28,112 A 62,62 0 0 0 90,174 L 90,112 Z" fill="#ff5500" opacity="0.85" />
-                                 <circle cx="122" cy="144" r="30" fill="#fdba74" opacity="0.9" />
-                              </svg>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                           <div class="p-4"
+                              style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 18px;">
+                              <i class="fas fa-film text-white mb-3" style="font-size: 48px; opacity: 0.9;"></i>
+                              <h4 class="text-white fw-bold">Commercial Ready</h4>
+                              <p style="color: #888; font-size: 13px;">Full copyright ownership, commercial broadcast
+                                 rights, and raw project files delivered upon project wrap.</p>
+                              <a href="contact-v1-dark.html" class="btn btn-sm text-dark fw-bold px-4 py-2"
+                                 style="background: #FFF; border-radius: 20px;">Book Production &rarr;</a>
                            </div>
                         </div>
                      </div>
+                  </div>
+               </div>
+            </div>
 
-                     <!-- Column 4: Downward -->
-                     <div class="vj-gd-col vj-gd-col-down" style="--col-dur: 27s;">
-                        <div class="vj-gd-track">
-                           <div class="vj-gd-shape-card is-compact">
-                              <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
-                                 <rect x="26" y="76" width="24" height="44" rx="8" fill="#ea580c" />
-                                 <rect x="60" y="58" width="24" height="62" rx="8" fill="#f97316" />
-                                 <rect x="94" y="40" width="24" height="80" rx="8" fill="#fb923c" />
-                                 <rect x="128" y="24" width="24" height="96" rx="8" fill="#fdba74" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-tall">
-                              <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
-                                 <defs>
-                                    <linearGradient id="gdLoop4" x1="0%" y1="0%" x2="100%" y2="100%">
-                                       <stop offset="0%" stop-color="#fed7aa" />
-                                       <stop offset="50%" stop-color="#ff6a00" />
-                                       <stop offset="100%" stop-color="#9a3412" />
-                                    </linearGradient>
-                                 </defs>
-                                 <path d="M 38,44 C 130,44 130,110 90,110 C 50,110 50,176 142,176" fill="none" stroke="url(#gdLoop4)" stroke-width="18" stroke-linecap="round" />
-                                 <circle cx="42" cy="44" r="14" fill="#ff7a1a" />
-                                 <circle cx="138" cy="176" r="14" fill="#fdba74" />
-                                 <circle cx="130" cy="64" r="18" fill="#ff5500" opacity="0.28" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-mid">
-                              <svg viewBox="0 0 180 170" preserveAspectRatio="xMidYMid slice">
-                                 <circle cx="56" cy="58" r="28" fill="#ff5500" />
-                                 <polygon points="104,30 152,86 104,86" fill="#fdba74" />
-                                 <rect x="28" y="100" width="60" height="44" rx="12" fill="#fb923c" opacity="0.75" />
-                                 <circle cx="128" cy="122" r="22" fill="none" stroke="#ff7a1a" stroke-width="4" />
-                              </svg>
-                           </div>
-                           <!-- Duplicate Set for Seamless Loop -->
-                           <div class="vj-gd-shape-card is-compact" aria-hidden="true">
-                              <svg viewBox="0 0 180 145" preserveAspectRatio="xMidYMid slice">
-                                 <rect x="26" y="76" width="24" height="44" rx="8" fill="#ea580c" />
-                                 <rect x="60" y="58" width="24" height="62" rx="8" fill="#f97316" />
-                                 <rect x="94" y="40" width="24" height="80" rx="8" fill="#fb923c" />
-                                 <rect x="128" y="24" width="24" height="96" rx="8" fill="#fdba74" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-tall" aria-hidden="true">
-                              <svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice">
-                                 <path d="M 38,44 C 130,44 130,110 90,110 C 50,110 50,176 142,176" fill="none" stroke="url(#gdLoop4)" stroke-width="18" stroke-linecap="round" />
-                                 <circle cx="42" cy="44" r="14" fill="#ff7a1a" />
-                                 <circle cx="138" cy="176" r="14" fill="#fdba74" />
-                                 <circle cx="130" cy="64" r="18" fill="#ff5500" opacity="0.28" />
-                              </svg>
-                           </div>
-                           <div class="vj-gd-shape-card is-mid" aria-hidden="true">
-                              <svg viewBox="0 0 180 170" preserveAspectRatio="xMidYMid slice">
-                                 <circle cx="56" cy="58" r="28" fill="#ff5500" />
-                                 <polygon points="104,30 152,86 104,86" fill="#fdba74" />
-                                 <rect x="28" y="100" width="60" height="44" rx="12" fill="#fb923c" opacity="0.75" />
-                                 <circle cx="128" cy="122" r="22" fill="none" stroke="#ff7a1a" stroke-width="4" />
-                              </svg>
-                           </div>
-                        </div>
+
+            <!-- CREATIVE SERVICES QUICK NAVIGATION -->
+            <div class="py-5"
+               style="background: #0A0C0F; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
+               <div class="container">
+                  <div class="text-center mb-4">
+                     <span class="text-uppercase"
+                        style="font-size: 11px; letter-spacing: 2px; color: #888888; font-weight: 700;">EXPLORE CREATIVE
+                        DISCIPLINES</span>
+                     <h4 class="text-white mt-1 mb-0" style="font-size: 20px; font-weight: 700;">Crafted for High Viral
+                        Reach & Conversion</h4>
+                  </div>
+                  <div class="d-flex flex-wrap justify-content-center gap-3">
+
+                     <a href="ugc-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2"
+                        style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-users" style="color: #888888;"></i>
+                        <span>UGC Content</span>
+                     </a>
+                     <a href="ai-video-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2"
+                        style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-magic" style="color: #888888;"></i>
+                        <span>AI Video Commercials</span>
+                     </a>
+                     <a href="graphics-design-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2"
+                        style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: #FFFFFF; color: #000000; box-shadow: 0 4px 20px rgba(255,255,255,0.25);">
+                        <i class="fas fa-palette" style="color: #000000;"></i>
+                        <span>Graphic Design</span>
+                     </a>
+                     <a href="logo-creation-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2"
+                        style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-vector-square" style="color: #888888;"></i>
+                        <span>Logo & Identity</span>
+                     </a>
+                     <a href="social-media-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2"
+                        style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fab fa-instagram" style="color: #888888;"></i>
+                        <span>Social Media Handle</span>
+                     </a>
+                     <a href="influencer-marketing-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2"
+                        style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-bullhorn" style="color: #888888;"></i>
+                        <span>Influencer Marketing</span>
+                     </a>
+                     <a href="mac-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2"
+                        style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-film" style="color: #888888;"></i>
+                        <span>MAC 360 Concept</span>
+                     </a>
+                  </div>
+               </div>
+            </div>
+
+            <!-- CTA BANNER -->
+            <div class="py-5" style="background: radial-gradient(circle at center, #1A1F26 0%, #0D0E12 100%);">
+               <div class="container py-4">
+                  <div class="p-5 text-center position-relative overflow-hidden"
+                     style="background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+                     <span class="d-inline-block px-3 py-1 mb-3 text-uppercase"
+                        style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; font-size: 11px; letter-spacing: 2px; color: #CCCCCC;">SURAT'S
+                        PREMIER CREATIVE HOUSE</span>
+                     <h2 class="text-white mb-3" style="font-size: 42px; font-weight: 800; letter-spacing: -0.5px;">
+                        Scale Your Brand With <span
+                           style="background: linear-gradient(90deg, #FFFFFF, #999999); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Graphic
+                           & Ad Design</span></h2>
+                     <p class="mx-auto mb-4"
+                        style="max-width: 650px; color: #AAAAAA; font-size: 16px; line-height: 1.6;">Partner with
+                        Vijayho to conceptualize, shoot, and deploy high-impact creative campaigns that accelerate brand
+                        growth.</p>
+                     <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="contact-v1-dark.html" class="d-inline-flex align-items-center gap-2 px-5 py-3"
+                           style="background: #FFFFFF; color: #000000; font-weight: 700; border-radius: 30px; text-decoration: none; font-size: 15px; box-shadow: 0 8px 30px rgba(255,255,255,0.25);">
+                           <span>Request Design Portfolio</span>
+                           <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="https://wa.me/917990506528?text=I%27m%20interested%20in%20Graphic%20%26%20Ad%20Design"
+                           target="_blank" rel="noopener noreferrer"
+                           class="vj-btn-whatsapp d-inline-flex align-items-center justify-content-center px-4 py-3">
+                           <span class="vj-wave-fill" aria-hidden="true">
+                              <span class="vj-wave-liquid vj-wave-back"></span>
+                              <span class="vj-wave-liquid"></span>
+                           </span>
+                           <span class="vj-btn-wa-content">
+                              <i class="fab fa-whatsapp vj-wa-icon"></i>
+                              <span>WhatsApp Creative Desk</span>
+                           </span>
+                        </a>
                      </div>
-
                   </div>
                </div>
             </div>
-         </div>
-      </div>
-   </div>
-
-   <!-- SHOWCASE SECTION -->
-   <div class="py-5" style="background: #0B0D11; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
-      <div class="container py-4">
-         <div class="text-center mb-5">
-            <span class="text-uppercase" style="font-size: 12px; letter-spacing: 2px; color: #777; font-weight: 700;">PRODUCTION EXCELLENCE</span>
-            <h2 class="oit-title-revel text-white mt-1" style="font-size: 40px; font-weight: 800;">High-Impact Design Showcase</h2>
-            <p style="color: #888; max-width: 600px; margin: 0 auto; font-size: 15px;">Typography, visual hierarchy, and color psychology crafted to convert viewers into customers.</p>
-         </div>
-
-         <div class="p-4 p-lg-5 mx-auto" style="max-width: 1000px; background: #11141B; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.7);">
-            <div class="row g-4 align-items-center">
-               <div class="col-lg-6">
-                  <div class="p-4" style="background: #090B0E; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px;">
-                     <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-                        <span class="text-white fw-bold"><i class="fas fa-play-circle text-white me-2"></i>Studio Deliverables</span>
-                        <span class="badge" style="background: rgba(34,197,94,0.15); color: #22C55E;">Cinema Quality</span>
-                     </div>
-                     <ul class="list-unstyled mb-0" style="color: #AAA; font-size: 13px; line-height: 2;">
-                        <li><i class="fas fa-check text-white me-2"></i>Custom scriptwriting with psychology hooks</li>
-                        <li><i class="fas fa-check text-white me-2"></i>Cinema 4K lighting & professional studio setup</li>
-                        <li><i class="fas fa-check text-white me-2"></i>Fast 48-hour sprint delivery</li>
-                        <li><i class="fas fa-check text-white me-2"></i>Optimized for Meta & YouTube algorithms</li>
-                     </ul>
-                  </div>
-               </div>
-               <div class="col-lg-6 text-center">
-                  <div class="p-4" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 18px;">
-                     <i class="fas fa-film text-white mb-3" style="font-size: 48px; opacity: 0.9;"></i>
-                     <h4 class="text-white fw-bold">Commercial Ready</h4>
-                     <p style="color: #888; font-size: 13px;">Full copyright ownership, commercial broadcast rights, and raw project files delivered upon project wrap.</p>
-                     <a href="contact-v1-dark.html" class="btn btn-sm text-dark fw-bold px-4 py-2" style="background: #FFF; border-radius: 20px;">Book Production &rarr;</a>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-
-   
-      <!-- CREATIVE SERVICES QUICK NAVIGATION -->
-      <div class="py-5" style="background: #0A0C0F; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
-         <div class="container">
-            <div class="text-center mb-4">
-               <span class="text-uppercase" style="font-size: 11px; letter-spacing: 2px; color: #888888; font-weight: 700;">EXPLORE CREATIVE DISCIPLINES</span>
-               <h4 class="text-white mt-1 mb-0" style="font-size: 20px; font-weight: 700;">Crafted for High Viral Reach & Conversion</h4>
-            </div>
-            <div class="d-flex flex-wrap justify-content-center gap-3">
-               
-               <a href="ugc-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2" style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
-                  <i class="fas fa-users" style="color: #888888;"></i>
-                  <span>UGC Content</span>
-               </a>
-               <a href="ai-video-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2" style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
-                  <i class="fas fa-magic" style="color: #888888;"></i>
-                  <span>AI Video Commercials</span>
-               </a>
-               <a href="graphics-design-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2" style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: #FFFFFF; color: #000000; box-shadow: 0 4px 20px rgba(255,255,255,0.25);">
-                  <i class="fas fa-palette" style="color: #000000;"></i>
-                  <span>Graphic Design</span>
-               </a>
-               <a href="logo-creation-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2" style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
-                  <i class="fas fa-vector-square" style="color: #888888;"></i>
-                  <span>Logo & Identity</span>
-               </a>
-               <a href="social-media-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2" style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
-                  <i class="fab fa-instagram" style="color: #888888;"></i>
-                  <span>Social Media Handle</span>
-               </a>
-               <a href="influencer-marketing-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2" style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
-                  <i class="fas fa-bullhorn" style="color: #888888;"></i>
-                  <span>Influencer Marketing</span>
-               </a>
-               <a href="mac-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2" style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
-                  <i class="fas fa-film" style="color: #888888;"></i>
-                  <span>MAC 360 Concept</span>
-               </a>
-            </div>
-         </div>
-      </div>
-   
-      <!-- CTA BANNER -->
-      <div class="py-5" style="background: radial-gradient(circle at center, #1A1F26 0%, #0D0E12 100%);">
-         <div class="container py-4">
-            <div class="p-5 text-center position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
-               <span class="d-inline-block px-3 py-1 mb-3 text-uppercase" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; font-size: 11px; letter-spacing: 2px; color: #CCCCCC;">SURAT'S PREMIER CREATIVE HOUSE</span>
-               <h2 class="text-white mb-3" style="font-size: 42px; font-weight: 800; letter-spacing: -0.5px;">Scale Your Brand With <span style="background: linear-gradient(90deg, #FFFFFF, #999999); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Graphic & Ad Design</span></h2>
-               <p class="mx-auto mb-4" style="max-width: 650px; color: #AAAAAA; font-size: 16px; line-height: 1.6;">Partner with Vijayho to conceptualize, shoot, and deploy high-impact creative campaigns that accelerate brand growth.</p>
-               <div class="d-flex flex-wrap justify-content-center gap-3">
-                  <a href="contact-v1-dark.html" class="d-inline-flex align-items-center gap-2 px-5 py-3" style="background: #FFFFFF; color: #000000; font-weight: 700; border-radius: 30px; text-decoration: none; font-size: 15px; box-shadow: 0 8px 30px rgba(255,255,255,0.25);">
-                     <span>Request Design Portfolio</span>
-                     <i class="fas fa-arrow-right"></i>
-                  </a>
-                  <a href="https://wa.me/917990506528?text=I%27m%20interested%20in%20Graphic%20%26%20Ad%20Design" target="_blank" rel="noopener noreferrer" class="vj-btn-whatsapp d-inline-flex align-items-center justify-content-center px-4 py-3">
-                     <span class="vj-wave-fill" aria-hidden="true">
-                        <span class="vj-wave-liquid vj-wave-back"></span>
-                        <span class="vj-wave-liquid"></span>
-                     </span>
-                     <span class="vj-btn-wa-content">
-                        <i class="fab fa-whatsapp vj-wa-icon"></i>
-                        <span>WhatsApp Creative Desk</span>
-                     </span>
-                  </a>
-               </div>
-            </div>
-         </div>
-      </div>
-</main>
+         </main>
 
 
-                  <!-- footer area start -->
+         <!-- footer area start -->
          <footer data-bg-color="#101216" style="border-top: 1px solid rgba(255, 255, 255, 0.1);">
             <div class="oit-footer-2-area z-index-1 pt-130 pb-30 p-relative">
                <img class="oit-footer-2-shape" src="../../assets/img/shape/footer-shape-1.png" alt="">
@@ -886,14 +1056,16 @@
                      <div class="col-xl-7 col-lg-6 col-md-4">
                         <div class="oit-footer-2-widget footer-widget-2-1 pb-195">
                            <div class="oit-footer-2-widget-logo">
-                              <a href="index-5-dark.html"><img src="../../assets/img/logo/logo-big.png" alt="Vijayho"></a>
+                              <a href="index-5-dark.html"><img src="../../assets/img/logo/logo-big.png"
+                                    alt="Vijayho"></a>
                            </div>
                         </div>
                      </div>
                      <div class="col-xl-5 col-lg-6 col-md-8">
                         <div class="oit-footer-2-widget footer-widget-2-2 mb-60">
                            <h5 class="oit-footer-2-widget-title">About us</h5>
-                           <p><b>VIJAYHO</b> is a full-service digital agency creating powerful brands, <br> digital experiences and measurable growth worldwide.</p>
+                           <p><b>VIJAYHO</b> is a full-service digital agency creating powerful brands, <br> digital
+                              experiences and measurable growth worldwide.</p>
                         </div>
                      </div>
                      <div class="col-xl-7 col-md-4">
@@ -932,7 +1104,8 @@
                                  </svg>
                               </a>
                               <!-- LinkedIn -->
-                              <a href="https://www.linkedin.com/search/results/all/?keywords=Vijayho%C2%AE&origin=RICH_QUERY_SUGGESTION&heroEntityKey=urn%3Ali%3Aorganization%3A93123458&position=1" target="_blank" title="LinkedIn">
+                              <a href="https://www.linkedin.com/search/results/all/?keywords=Vijayho%C2%AE&origin=RICH_QUERY_SUGGESTION&heroEntityKey=urn%3Ali%3Aorganization%3A93123458&position=1"
+                                 target="_blank" title="LinkedIn">
                                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path
