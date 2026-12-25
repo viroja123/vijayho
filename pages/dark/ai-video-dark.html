@@ -4,8 +4,8 @@
 <head>
    <meta charset="utf-8">
    <meta http-equiv="x-ua-compatible" content="ie=edge">
-   <title>AI Video Commercials | Vijayho Studio</title>
-   <meta name="description" content="Next-Generation AI Video Production & Motion Graphics">
+   <title>AI Media Generation | Vijayho Studio</title>
+   <meta name="description" content="AI-Generated Visuals, Video Commercials, Custom Music & Creative Production">
    <meta name="viewport" content="width=device-width, initial-scale=1">
 
    <!-- Place favicon.ico in the root directory -->
@@ -129,7 +129,7 @@
                                  <ul class="oit-submenu submenu">
                                     <li><a href="ugc-dark.html">UGC</a></li>
                                     <li><a href="graphics-design-dark.html">Graphics Design</a></li>
-                                    <li><a href="ai-video-dark.html">AI Video Creation</a></li>
+                                    <li><a href="ai-video-dark.html">AI Media Generation</a></li>
                                     <li><a href="logo-creation-dark.html">Logo Creation</a></li>
                                     <li><a href="social-media-dark.html">Social Media Handle</a></li>
                                     <li><a href="influencer-marketing-dark.html">Influencer Marketing</a></li>
@@ -193,95 +193,1278 @@
          
 <main>
    <style>
+      @property --vj-cap-angle {
+         syntax: "<angle>";
+         initial-value: 0deg;
+         inherits: false;
+      }
+
       @keyframes crFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
       @keyframes crPulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
       .vj-cr-partner { animation: crFloat 4.5s ease-in-out infinite; display: inline-flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.15); padding: 12px 26px; border-radius: 50px; }
       .vj-cr-radar { width: 10px; height: 10px; background: #FFFFFF; border-radius: 50%; display: inline-block; animation: crPulse 2s infinite; }
-      .vj-cr-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 22px 14px; min-height: 125px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: all 0.3s ease; }
-      .vj-cr-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+      .vj-cr-card {
+         background: rgba(255, 255, 255, 0.025);
+         border: 1px solid rgba(255, 255, 255, 0.09);
+         border-radius: 18px;
+         padding: 24px 10px 20px;
+         min-height: 118px;
+         height: 100%;
+         display: flex;
+         flex-direction: column;
+         justify-content: flex-start;
+         align-items: center;
+         text-align: center;
+         transition: all 0.3s ease;
+      }
+      .vj-cr-card:hover { transform: translateY(-5px); border-color: rgba(0, 240, 255, 0.45); background: rgba(0, 240, 255, 0.05); }
+
+      /* Split Hero Layout (matching Graphic Design page balance) */
+      .vj-ai-hero {
+         background: radial-gradient(circle at 24% 28%, rgba(0, 240, 255, 0.1) 0%, #141824 34%, #0D0D0D 82%);
+         padding-top: 175px;
+         padding-bottom: 110px;
+         overflow: hidden;
+      }
+
+      .vj-ai-hero-left {
+         text-align: center;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+      }
+
+      .vj-ai-title {
+         text-align: center;
+         margin: 0 auto 18px;
+      }
+
+      .vj-ai-desc {
+         text-align: center;
+         margin: 0 auto 36px;
+      }
+
+      .vj-ai-counters {
+         width: 100%;
+         max-width: 620px;
+         margin: 0 auto;
+      }
+
+      /* Right Hero Heavy VFX Robot Eyes -> Prompt -> Video Generator Stage */
+      .vj-ai-vfx-stage-card {
+         position: relative;
+         border-radius: 24px;
+         border: 1px solid rgba(0, 240, 255, 0.25);
+         background: radial-gradient(circle at 50% 24%, #0c1730 0%, #060913 68%, #04050b 100%);
+         box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 46px rgba(0, 240, 255, 0.1);
+         padding: 18px 20px 20px;
+         overflow: hidden;
+         color: #ffffff;
+         text-align: left;
+      }
+
+      .vj-vfx-canvas {
+         position: absolute;
+         inset: 0;
+         width: 100%;
+         height: 100%;
+         pointer-events: none;
+         z-index: 0;
+      }
+
+      .vj-vfx-scanlines {
+         position: absolute;
+         inset: 0;
+         background: repeating-linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.022) 0px,
+            rgba(255, 255, 255, 0.022) 1px,
+            transparent 1px,
+            transparent 4px
+         );
+         pointer-events: none;
+         z-index: 1;
+      }
+
+      .vj-vfx-hud-top {
+         position: relative;
+         z-index: 4;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 12px;
+         margin-bottom: 14px;
+      }
+
+      .vj-vfx-hud-tag {
+         display: inline-flex;
+         align-items: center;
+         gap: 8px;
+         padding: 6px 13px;
+         border-radius: 999px;
+         background: rgba(0, 240, 255, 0.08);
+         border: 1px solid rgba(0, 240, 255, 0.28);
+         color: #a5f3fc;
+         font-size: 10px;
+         font-weight: 700;
+         letter-spacing: 1.4px;
+         text-transform: uppercase;
+      }
+
+      .vj-vfx-dot {
+         width: 7px;
+         height: 7px;
+         border-radius: 50%;
+         background: #00f0ff;
+         box-shadow: 0 0 10px #00f0ff;
+         animation: vjVfxBlink 1s ease-in-out infinite;
+      }
+
+      @keyframes vjVfxBlink {
+         0%, 100% { opacity: 1; transform: scale(1); }
+         50% { opacity: 0.35; transform: scale(0.8); }
+      }
+
+      .vj-vfx-next-btn {
+         display: inline-flex;
+         align-items: center;
+         gap: 6px;
+         padding: 6px 14px;
+         border-radius: 999px;
+         background: rgba(255, 255, 255, 0.06);
+         border: 1px solid rgba(255, 255, 255, 0.16);
+         color: #e2e8f0;
+         font-size: 10.5px;
+         font-weight: 700;
+         letter-spacing: 0.9px;
+         text-transform: uppercase;
+         cursor: pointer;
+         transition: all 0.25s ease;
+      }
+
+      .vj-vfx-next-btn:hover {
+         background: #00f0ff;
+         color: #040711;
+         border-color: #00f0ff;
+      }
+
+      .vj-vfx-stage {
+         position: relative;
+         z-index: 4;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         gap: 12px;
+      }
+
+      /* Robot Visor & Optical Eyes */
+      .vj-vfx-eyes-wrap {
+         position: relative;
+         width: 100%;
+         height: 152px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+      }
+
+      .vj-visor-frame {
+         position: absolute;
+         inset: 0;
+         width: 100%;
+         height: 100%;
+         pointer-events: none;
+         filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.18));
+      }
+
+      .vj-circuit-trace {
+         stroke-dasharray: 260;
+         stroke-dashoffset: 260;
+         transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-circuit-trace {
+         stroke-dashoffset: 0;
+      }
+
+      .vj-vfx-shockwave {
+         position: absolute;
+         left: 50%;
+         top: 50%;
+         width: 110px;
+         height: 110px;
+         margin: -55px 0 0 -55px;
+         border-radius: 50%;
+         border: 2px solid rgba(0, 240, 255, 0.85);
+         box-shadow: 0 0 32px rgba(0, 240, 255, 0.55);
+         opacity: 0;
+         transform: scale(0.2);
+         pointer-events: none;
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-vfx-shockwave {
+         animation: vjShockwaveBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes vjShockwaveBurst {
+         0% { opacity: 0.95; transform: scale(0.2); }
+         100% { opacity: 0; transform: scale(4.2); }
+      }
+
+      .vj-vfx-anamorphic-flare {
+         position: absolute;
+         left: 50%;
+         top: 50%;
+         width: 600px;
+         height: 3px;
+         margin: -1.5px 0 0 -300px;
+         background: linear-gradient(90deg, transparent 0%, rgba(0, 240, 255, 0.78) 34%, #ffffff 50%, rgba(0, 240, 255, 0.78) 66%, transparent 100%);
+         box-shadow: 0 0 24px 5px rgba(0, 240, 255, 0.5);
+         transform: scaleX(0);
+         opacity: 0;
+         pointer-events: none;
+         z-index: 6;
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-vfx-anamorphic-flare {
+         animation: vjFlareSweep 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes vjFlareSweep {
+         0% { opacity: 0; transform: scaleX(0); }
+         30% { opacity: 1; transform: scaleX(1); }
+         100% { opacity: 0.25; transform: scaleX(0.75); }
+      }
+
+      .vj-eyes-pair {
+         position: relative;
+         z-index: 4;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         gap: 36px;
+      }
+
+      .vj-eye-bridge {
+         display: flex;
+         flex-direction: column;
+         gap: 5px;
+         align-items: center;
+      }
+
+      .vj-eye-bridge span {
+         width: 12px;
+         height: 2.5px;
+         border-radius: 2px;
+         background: rgba(0, 240, 255, 0.25);
+         transition: background 0.4s ease, box-shadow 0.4s ease;
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-eye-bridge span {
+         background: #00f0ff;
+         box-shadow: 0 0 8px #00f0ff;
+      }
+
+      .vj-robot-eye {
+         position: relative;
+         width: 112px;
+         height: 64px;
+         border-radius: 18px;
+         background: radial-gradient(circle at 50% 50%, #091d36 0%, #030712 82%);
+         border: 2px solid rgba(0, 240, 255, 0.38);
+         box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 240, 255, 0.14);
+         overflow: hidden;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         transition: border-color 0.4s ease, box-shadow 0.5s ease;
+      }
+
+      .vj-eye-left { transform: skewX(-8deg); }
+      .vj-eye-right { transform: skewX(8deg); }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-robot-eye {
+         border-color: #00f0ff;
+         box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.45), 0 0 32px rgba(0, 240, 255, 0.55), 0 0 58px rgba(99, 102, 241, 0.35);
+      }
+
+      .vj-eye-glow {
+         position: absolute;
+         inset: -16px;
+         background: radial-gradient(circle, rgba(0, 240, 255, 0.55) 0%, rgba(59, 130, 246, 0.25) 45%, transparent 72%);
+         opacity: 0;
+         transition: opacity 0.45s ease;
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-eye-glow {
+         opacity: 1;
+      }
+
+      .vj-eye-iris-outer {
+         position: absolute;
+         width: 52px;
+         height: 52px;
+         border-radius: 50%;
+         border: 2px dashed rgba(0, 240, 255, 0.85);
+         box-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
+         animation: vjIrisSpin 6s linear infinite;
+         opacity: 0;
+         transition: opacity 0.35s ease;
+      }
+
+      .vj-eye-iris-inner {
+         position: absolute;
+         width: 34px;
+         height: 34px;
+         border-radius: 50%;
+         border: 2px solid transparent;
+         border-top-color: #ffffff;
+         border-bottom-color: #818cf8;
+         animation: vjIrisSpin 2.8s linear infinite reverse;
+         opacity: 0;
+         transition: opacity 0.35s ease;
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-eye-iris-outer,
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-eye-iris-inner {
+         opacity: 1;
+      }
+
+      @keyframes vjIrisSpin {
+         to { transform: rotate(360deg); }
+      }
+
+      .vj-eye-pupil {
+         position: relative;
+         width: 18px;
+         height: 18px;
+         border-radius: 50%;
+         background: radial-gradient(circle, #ffffff 0%, #00f0ff 55%, #2563eb 100%);
+         box-shadow: 0 0 16px #ffffff, 0 0 28px #00f0ff;
+         transform: scale(0.2);
+         opacity: 0;
+         transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-eye-pupil {
+         transform: scale(1);
+         opacity: 1;
+      }
+
+      .vj-pupil-spec {
+         position: absolute;
+         top: 3px;
+         left: 4px;
+         width: 5px;
+         height: 5px;
+         border-radius: 50%;
+         background: #ffffff;
+      }
+
+      .vj-eye-laser-scan {
+         position: absolute;
+         inset: 0;
+         background: linear-gradient(180deg, transparent 0%, rgba(0, 240, 255, 0.42) 50%, transparent 100%);
+         height: 16px;
+         transform: translateY(-20px);
+         opacity: 0;
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-eye-laser-scan {
+         opacity: 1;
+         animation: vjEyeScan 1.4s ease-in-out infinite;
+      }
+
+      @keyframes vjEyeScan {
+         0% { transform: translateY(-16px); }
+         50% { transform: translateY(58px); }
+         100% { transform: translateY(-16px); }
+      }
+
+      /* Mechanical Eyelid Shutters */
+      .vj-eyelid {
+         position: absolute;
+         left: -6px;
+         right: -6px;
+         height: 52%;
+         background: linear-gradient(180deg, #161b2a 0%, #0a0d16 100%);
+         z-index: 5;
+         transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+      }
+
+      .vj-eyelid-top {
+         top: 0;
+         border-bottom: 2px solid rgba(0, 240, 255, 0.45);
+         transform: translateY(0%);
+      }
+
+      .vj-eyelid-bottom {
+         bottom: 0;
+         border-top: 2px solid rgba(0, 240, 255, 0.45);
+         transform: translateY(0%);
+      }
+
+      .vj-eye-seam {
+         position: absolute;
+         left: 10%;
+         right: 10%;
+         height: 2px;
+         background: #00f0ff;
+         box-shadow: 0 0 12px #00f0ff;
+         z-index: 6;
+         opacity: 0.78;
+         transition: opacity 0.25s ease;
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-eyelid-top {
+         transform: translateY(-106%);
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-eyelid-bottom {
+         transform: translateY(106%);
+      }
+
+      .vj-ai-vfx-stage-card.phase-eyes-open .vj-eye-seam {
+         opacity: 0;
+      }
+
+      /* Optical Energy Beams */
+      .vj-vfx-beams {
+         position: relative;
+         width: 190px;
+         height: 18px;
+         display: flex;
+         justify-content: space-between;
+         opacity: 0;
+         transition: opacity 0.35s ease;
+      }
+
+      .vj-ai-vfx-stage-card.phase-prompt .vj-vfx-beams {
+         opacity: 1;
+      }
+
+      .vj-beam {
+         width: 2px;
+         height: 100%;
+         background: linear-gradient(180deg, #00f0ff, rgba(129, 140, 248, 0.2));
+         box-shadow: 0 0 10px #00f0ff;
+         transform-origin: top;
+      }
+
+      .vj-beam-l { transform: rotate(-16deg); }
+      .vj-beam-r { transform: rotate(16deg); }
+
+      /* Act 2: Holographic Prompt Box */
+      .vj-vfx-prompt-box {
+         width: 100%;
+         background: rgba(9, 14, 26, 0.88);
+         border: 1px solid rgba(0, 240, 255, 0.28);
+         border-radius: 14px;
+         padding: 12px 15px;
+         box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(0, 240, 255, 0.05);
+         opacity: 0.32;
+         transform: translateY(6px);
+         transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+      }
+
+      .vj-ai-vfx-stage-card.phase-prompt .vj-vfx-prompt-box {
+         opacity: 1;
+         transform: translateY(0);
+         border-color: rgba(0, 240, 255, 0.5);
+      }
+
+      .vj-prompt-header {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         flex-wrap: wrap;
+         gap: 6px;
+         margin-bottom: 8px;
+      }
+
+      .vj-prompt-badge {
+         font-size: 10px;
+         font-weight: 800;
+         letter-spacing: 1.4px;
+         color: #00f0ff;
+         text-transform: uppercase;
+      }
+
+      .vj-prompt-tokens {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 5px;
+      }
+
+      .vj-token {
+         font-size: 9px;
+         font-weight: 700;
+         letter-spacing: 0.8px;
+         padding: 2px 8px;
+         border-radius: 999px;
+         background: rgba(255, 255, 255, 0.05);
+         border: 1px solid rgba(255, 255, 255, 0.14);
+         color: #64748b;
+         transition: all 0.3s ease;
+      }
+
+      .vj-token.is-active {
+         background: rgba(0, 240, 255, 0.16);
+         border-color: rgba(0, 240, 255, 0.6);
+         color: #e0f2fe;
+         box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+      }
+
+      .vj-prompt-line {
+         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+         font-size: 12.5px;
+         line-height: 1.5;
+         color: #e2e8f0;
+         min-height: 38px;
+      }
+
+      .vj-prompt-prefix {
+         color: #00f0ff;
+         font-weight: 700;
+         margin-right: 6px;
+      }
+
+      .vj-prompt-caret {
+         display: inline-block;
+         width: 7px;
+         height: 13px;
+         background: #00f0ff;
+         vertical-align: middle;
+         margin-left: 3px;
+         animation: vjVfxBlink 0.65s steps(2) infinite;
+      }
+
+      /* Act 3: AI Video Render Output */
+      .vj-vfx-render-box {
+         width: 100%;
+         background: rgba(8, 12, 22, 0.92);
+         border: 1px solid rgba(99, 102, 241, 0.32);
+         border-radius: 16px;
+         padding: 12px;
+         box-shadow: 0 20px 45px rgba(0, 0, 0, 0.68), 0 0 28px rgba(0, 240, 255, 0.1);
+         opacity: 0.45;
+         transform: translateY(6px);
+         transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+      }
+
+      .vj-ai-vfx-stage-card.phase-render .vj-vfx-render-box {
+         opacity: 1;
+         transform: translateY(0);
+         border-color: rgba(0, 240, 255, 0.52);
+      }
+
+      .vj-render-viewport {
+         position: relative;
+         width: 100%;
+         height: 178px;
+         border-radius: 11px;
+         overflow: hidden;
+         background: #040711;
+         border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .vj-render-wireframe {
+         position: absolute;
+         inset: 0;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         background: #050814;
+      }
+
+      .vj-wire-grid {
+         position: absolute;
+         inset: 0;
+         background-image:
+            linear-gradient(rgba(0, 240, 255, 0.12) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 240, 255, 0.12) 1px, transparent 1px);
+         background-size: 26px 26px;
+      }
+
+      .vj-wire-reticle {
+         position: relative;
+         padding: 7px 12px;
+         border: 1px dashed rgba(0, 240, 255, 0.45);
+         border-radius: 8px;
+         font-size: 10px;
+         font-weight: 700;
+         letter-spacing: 1.4px;
+         color: #67e8f9;
+      }
+
+      .vj-render-reveal {
+         position: absolute;
+         inset: 0;
+         clip-path: inset(0 100% 0 0);
+         transition: clip-path 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .vj-ai-vfx-stage-card.phase-render-wipe .vj-render-reveal {
+         clip-path: inset(0 0% 0 0);
+      }
+
+      .vj-render-scene-svg {
+         width: 100%;
+         height: 100%;
+         display: block;
+      }
+
+      .vj-scene-hero-obj {
+         animation: vjSceneFloat 2.8s ease-in-out infinite;
+         transform-origin: 320px 108px;
+      }
+
+      @keyframes vjSceneFloat {
+         0%, 100% { transform: translateY(0) scale(1); }
+         50% { transform: translateY(-7px) scale(1.03); }
+      }
+
+      .vj-scene-hud-overlay {
+         position: absolute;
+         top: 10px;
+         left: 10px;
+         right: 10px;
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         font-size: 9.5px;
+         font-weight: 800;
+         letter-spacing: 1.1px;
+      }
+
+      .vj-rec-pill {
+         display: inline-flex;
+         align-items: center;
+         gap: 6px;
+         padding: 4px 9px;
+         border-radius: 999px;
+         background: rgba(0, 0, 0, 0.68);
+         border: 1px solid rgba(239, 68, 68, 0.55);
+         color: #ffffff;
+      }
+
+      .vj-rec-pill i {
+         width: 6px;
+         height: 6px;
+         border-radius: 50%;
+         background: #ef4444;
+         box-shadow: 0 0 8px #ef4444;
+      }
+
+      .vj-frame-pill {
+         padding: 4px 9px;
+         border-radius: 999px;
+         background: rgba(0, 0, 0, 0.68);
+         border: 1px solid rgba(0, 240, 255, 0.4);
+         color: #a5f3fc;
+         font-variant-numeric: tabular-nums;
+      }
+
+      .vj-scene-eq {
+         position: absolute;
+         bottom: 10px;
+         left: 12px;
+         display: flex;
+         align-items: flex-end;
+         gap: 3px;
+         height: 18px;
+      }
+
+      .vj-scene-eq span {
+         width: 3px;
+         border-radius: 2px;
+         background: #00f0ff;
+         animation: vjEqPulse 0.7s ease-in-out infinite alternate;
+      }
+
+      .vj-scene-eq span:nth-child(2) { animation-delay: 0.1s; }
+      .vj-scene-eq span:nth-child(3) { animation-delay: 0.25s; }
+      .vj-scene-eq span:nth-child(4) { animation-delay: 0.05s; }
+      .vj-scene-eq span:nth-child(5) { animation-delay: 0.3s; }
+      .vj-scene-eq span:nth-child(6) { animation-delay: 0.15s; }
+      .vj-scene-eq span:nth-child(7) { animation-delay: 0.22s; }
+      .vj-scene-eq span:nth-child(8) { animation-delay: 0.08s; }
+
+      @keyframes vjEqPulse {
+         0% { height: 4px; opacity: 0.5; }
+         100% { height: 18px; opacity: 1; }
+      }
+
+      .vj-render-laser-wipe {
+         position: absolute;
+         top: 0;
+         bottom: 0;
+         left: 0%;
+         width: 3px;
+         background: #ffffff;
+         box-shadow: 0 0 18px 4px #00f0ff;
+         opacity: 0;
+         transition: left 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      }
+
+      .vj-ai-vfx-stage-card.phase-render-wipe .vj-render-laser-wipe {
+         opacity: 1;
+         left: 100%;
+      }
+
+      .vj-render-footer {
+         margin-top: 9px;
+      }
+
+      .vj-render-bar-track {
+         width: 100%;
+         height: 5px;
+         border-radius: 999px;
+         background: rgba(255, 255, 255, 0.08);
+         overflow: hidden;
+      }
+
+      .vj-render-bar-fill {
+         width: 0%;
+         height: 100%;
+         border-radius: 999px;
+         background: linear-gradient(90deg, #00f0ff, #6366f1, #22c55e);
+         box-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
+         transition: width 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .vj-render-meta {
+         margin-top: 6px;
+         display: flex;
+         justify-content: space-between;
+         font-size: 10px;
+         font-weight: 700;
+         letter-spacing: 1.1px;
+         color: #94a3b8;
+         font-variant-numeric: tabular-nums;
+      }
+
+      @media (max-width: 991px) {
+         .vj-ai-hero {
+            padding-top: 150px;
+            padding-bottom: 85px;
+         }
+      }
+
+      @media (max-width: 575px) {
+         .vj-ai-vfx-stage-card {
+            padding: 14px;
+         }
+
+         .vj-vfx-eyes-wrap {
+            height: 124px;
+         }
+
+         .vj-eyes-pair {
+            gap: 20px;
+         }
+
+         .vj-robot-eye {
+            width: 88px;
+            height: 52px;
+            border-radius: 14px;
+         }
+
+         .vj-render-viewport {
+            height: 150px;
+         }
+      }
+
+      /* EDITING CAPABILITIES Section with Animated Blue Border Glow Loop */
+      .vj-edit-cap-section {
+         background: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.06) 0%, #090b11 55%, #080a0f 100%);
+         border-top: 1px solid rgba(0, 240, 255, 0.14);
+         border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .vj-edit-cap-heading {
+         font-size: clamp(2rem, 3.6vw, 2.85rem);
+         font-weight: 900;
+         letter-spacing: 0.04em;
+         line-height: 1.15;
+         text-transform: uppercase;
+         background: linear-gradient(90deg, #00f0ff 0%, #38bdf8 52%, #818cf8 100%);
+         -webkit-background-clip: text;
+         -webkit-text-fill-color: transparent;
+         filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.28));
+      }
+
+      .vj-edit-cap-card {
+         position: relative;
+         height: 100%;
+         border-radius: 18px;
+         padding: 1.5px;
+         background: rgba(0, 240, 255, 0.16);
+         overflow: hidden;
+         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      }
+
+      .vj-edit-cap-card::before,
+      .vj-edit-cap-card::after {
+         content: "";
+         position: absolute;
+         inset: -2px;
+         border-radius: inherit;
+         background: conic-gradient(
+            from var(--vj-cap-angle),
+            transparent 0deg,
+            rgba(0, 240, 255, 0.12) 45deg,
+            #00f0ff 95deg,
+            #38bdf8 135deg,
+            #818cf8 175deg,
+            transparent 225deg,
+            transparent 360deg
+         );
+         animation: vjCapBorderSpin 4.8s linear infinite;
+         animation-delay: var(--cap-delay, 0s);
+         pointer-events: none;
+         z-index: 0;
+      }
+
+      .vj-edit-cap-card::after {
+         filter: blur(10px);
+         opacity: 0.35;
+         transition: opacity 0.35s ease;
+      }
+
+      .vj-edit-cap-card:hover {
+         transform: translateY(-5px);
+         box-shadow: 0 18px 42px rgba(0, 240, 255, 0.16);
+      }
+
+      .vj-edit-cap-card:hover::after {
+         opacity: 0.72;
+      }
+
+      @keyframes vjCapBorderSpin {
+         to {
+            --vj-cap-angle: 360deg;
+         }
+      }
+
+      .vj-edit-cap-inner {
+         position: relative;
+         z-index: 2;
+         height: 100%;
+         border-radius: 16.5px;
+         background: linear-gradient(165deg, #0e1320 0%, #090c14 100%);
+         padding: 24px 22px;
+         display: flex;
+         flex-direction: column;
+         text-align: left;
+      }
+
+      .vj-cap-top {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         margin-bottom: 18px;
+      }
+
+      .vj-cap-icon {
+         width: 40px;
+         height: 40px;
+         border-radius: 11px;
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         background: rgba(0, 240, 255, 0.08);
+         border: 1px solid rgba(0, 240, 255, 0.25);
+         font-size: 18px;
+         color: #00f0ff;
+         box-shadow: 0 0 16px rgba(0, 240, 255, 0.12);
+      }
+
+      .vj-cap-check {
+         width: 24px;
+         height: 24px;
+         border-radius: 50%;
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         background: rgba(0, 240, 255, 0.08);
+         border: 1px solid rgba(0, 240, 255, 0.42);
+         color: #00f0ff;
+         font-size: 10px;
+         flex-shrink: 0;
+      }
+
+      .vj-cap-title {
+         font-size: 16.5px;
+         font-weight: 700;
+         color: #ffffff;
+         margin-bottom: 9px;
+         line-height: 1.3;
+      }
+
+      .vj-cap-desc {
+         font-size: 13.5px;
+         line-height: 1.65;
+         color: #94a3b8;
+         margin-bottom: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+         .vj-edit-cap-card::before,
+         .vj-edit-cap-card::after {
+            animation: none !important;
+         }
+      }
    </style>
 
    <!-- HERO -->
-   <div class="text-center position-relative" style="background: radial-gradient(circle at 50% 15%, #181622 0%, #0D0D0D 80%); padding-top: 190px; padding-bottom: 120px; overflow: hidden;">
+   <div class="vj-ai-hero position-relative">
       <div class="container position-relative" style="z-index: 2;">
-         <div class="d-inline-flex align-items-center gap-2 mb-4 px-3 py-1 fade-anim" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px;">
-            <a href="index-5-dark.html" style="color: #AAA; font-size: 12px; text-decoration: none;">Home</a>
-            <span style="color: #666; font-size: 11px;">/</span>
-            <a href="creative-services-dark.html" style="color: #AAA; font-size: 12px; text-decoration: none;">Creative Services</a>
-            <span style="color: #666; font-size: 11px;">/</span>
-            <span style="color: #FFF; font-size: 12px; font-weight: 600;">AI Video Commercials</span>
-         </div>
-
-         <div class="mb-4 fade-anim" data-delay="0.1">
-            <div class="vj-cr-partner">
-               <i class="fas fa-camera-retro" style="font-size: 20px; color: #FFF;"></i>
-               <div class="text-start">
-                  <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #888; font-weight: 700;">VIJAYHO CREATIVE STUDIO</div>
-                  <div style="font-size: 15px; font-weight: 700; color: #FFF; line-height: 1.1;">4K Commercial Production</div>
+         <div class="row align-items-center g-5">
+            <!-- Left Hero Copy -->
+            <div class="col-xl-6 col-lg-6 vj-ai-hero-left">
+               <div class="d-inline-flex align-items-center gap-2 mb-4 px-3 py-1" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px;">
+                  <a href="index-5-dark.html" style="color: #AAA; font-size: 12px; text-decoration: none;">Home</a>
+                  <span style="color: #666; font-size: 11px;">/</span>
+                  <a href="creative-services-dark.html" style="color: #AAA; font-size: 12px; text-decoration: none;">Creative Services</a>
+                  <span style="color: #666; font-size: 11px;">/</span>
+                  <span style="color: #FFF; font-size: 12px; font-weight: 600;">AI Media Generation</span>
                </div>
-               <div style="width: 1px; height: 26px; background: rgba(255,255,255,0.15); margin: 0 4px;"></div>
-               <div class="d-flex align-items-center gap-2">
-                  <span class="vj-cr-radar"></span>
-                  <span style="font-size: 12px; color: #CCC; font-weight: 600;">Studio Active</span>
+
+               <div class="mb-4">
+                  <div class="vj-cr-partner">
+                     <i class="fas fa-camera-retro" style="font-size: 20px; color: #FFF;"></i>
+                     <div class="text-start">
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #888; font-weight: 700;">VIJAYHO CREATIVE STUDIO</div>
+                        <div style="font-size: 15px; font-weight: 700; color: #FFF; line-height: 1.1;">4K Commercial Production</div>
+                     </div>
+                     <div style="width: 1px; height: 26px; background: rgba(255,255,255,0.15); margin: 0 4px;"></div>
+                     <div class="d-flex align-items-center gap-2">
+                        <span class="vj-cr-radar"></span>
+                        <span style="font-size: 12px; color: #CCC; font-weight: 600;">Studio Active</span>
+                     </div>
+                  </div>
+               </div>
+
+               <h1 class="text-white vj-ai-title" style="font-size: clamp(2.35rem, 3.6vw, 3.35rem); font-weight: 900; line-height: 1.12; letter-spacing: -1.3px; max-width: 640px;">
+                  HYPER-REALISTIC AI <br><span style="background: linear-gradient(90deg, #FFFFFF 0%, #A3A3A3 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">MEDIA &amp; CONTENT GENERATION</span>
+               </h1>
+
+               <p class="vj-ai-desc" style="max-width: 560px; font-size: 16px; color: #A1A1AA; line-height: 1.72;">
+                  Leverage generative AI to produce studio-grade visuals, commercials, custom music &amp; sound design, multilingual voiceovers, and futuristic brand showcases in hours, not weeks.
+               </p>
+
+               <!-- 4 Counters -->
+               <div class="row g-3 justify-content-center vj-ai-counters">
+                  <div class="col-6 col-sm-3">
+                     <div class="vj-cr-card">
+                        <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">10x</div>
+                        <div style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">Faster Production</div>
+                     </div>
+                  </div>
+                  <div class="col-6 col-sm-3">
+                     <div class="vj-cr-card">
+                        <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">4K</div>
+                        <div style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">Ultra HD Resolution</div>
+                     </div>
+                  </div>
+                  <div class="col-6 col-sm-3">
+                     <div class="vj-cr-card">
+                        <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">12+</div>
+                        <div style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">Languages Supported</div>
+                     </div>
+                  </div>
+                  <div class="col-6 col-sm-3">
+                     <div class="vj-cr-card">
+                        <div class="text-white" style="font-size: 28px; font-weight: 900; line-height: 1.1;">70%</div>
+                        <div style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 10px; font-weight: 600; letter-spacing: 0.4px; line-height: 1.35;">Budget Saved vs Traditional</div>
+                     </div>
+                  </div>
                </div>
             </div>
-         </div>
 
-         <h1 class="oit-title-revel text-white mb-3" style="font-size: 56px; font-weight: 900; line-height: 1.12; letter-spacing: -1.5px; max-width: 950px; margin: 0 auto;">
-            HYPER-REALISTIC AI <br><span style="background: linear-gradient(90deg, #FFFFFF, #888888); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">VIDEO COMMERCIALS & AVATARS</span>
-         </h1>
+            <!-- Right Hero: Heavy VFX Robot Eyes -> Prompt -> Video Generation Loop -->
+            <div class="col-xl-6 col-lg-6">
+               <div id="vjAiVfxStage" class="vj-ai-vfx-stage-card" aria-label="AI Video Robot Eye Activation and Video Generation Pipeline">
+                  <canvas id="vjAiVfxCanvas" class="vj-vfx-canvas" aria-hidden="true"></canvas>
+                  <div class="vj-vfx-scanlines" aria-hidden="true"></div>
 
-         <p class="fade-anim mx-auto" data-delay="0.2" style="max-width: 740px; font-size: 17px; color: #999999; line-height: 1.7; margin-bottom: 45px !important;">
-            Leverage generative AI to produce Hollywood-level visual effects, multilingual lip-sync voiceovers, and futuristic product showcases in hours, not weeks.
-         </p>
+                  <!-- HUD Top Bar -->
+                  <div class="vj-vfx-hud-top">
+                     <div class="vj-vfx-hud-tag">
+                        <span class="vj-vfx-dot"></span>
+                        <span id="vjVfxStatusText">CORE STANDBY // BOOTING OPTICS</span>
+                     </div>
+                     <button type="button" id="vjVfxReplayBtn" class="vj-vfx-next-btn">
+                        <i class="fas fa-redo-alt"></i>
+                        <span>Next Loop</span>
+                     </button>
+                  </div>
 
-         <!-- 4 Counters -->
-         <div class="row g-3 justify-content-center mx-auto fade-anim" data-delay="0.3" style="max-width: 980px; margin-bottom: 45px !important;">
-            
-            <div class="col-6 col-md-3">
-               <div class="vj-cr-card">
-                  <div class="text-white" style="font-size: 32px; font-weight: 900; line-height: 1.1;">10x</div>
-                  <div style="font-size: 11px; color: #888; text-transform: uppercase; margin-top: 8px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap;">Faster Production</div>
+                  <div class="vj-vfx-stage">
+                     <!-- Act 1: Cybernetic Robot Visor & Optical Eyes -->
+                     <div class="vj-vfx-eyes-wrap">
+                        <div class="vj-vfx-shockwave" aria-hidden="true"></div>
+                        <div class="vj-vfx-anamorphic-flare" aria-hidden="true"></div>
+
+                        <svg class="vj-visor-frame" viewBox="0 0 680 180" fill="none" aria-hidden="true">
+                           <path d="M35,70 L110,20 L260,20 L305,48 L375,48 L420,20 L570,20 L645,70 L615,148 L505,166 L385,144 L295,144 L175,166 L65,148 Z"
+                              fill="rgba(10, 14, 24, 0.72)" stroke="rgba(0, 240, 255, 0.35)" stroke-width="1.5" />
+                           <path class="vj-circuit-trace" d="M8,92 L62,92 L102,52 L212,52" stroke="#00f0ff" stroke-width="1.5" stroke-opacity="0.7" />
+                           <path class="vj-circuit-trace" d="M672,92 L618,92 L578,52 L468,52" stroke="#00f0ff" stroke-width="1.5" stroke-opacity="0.7" />
+                           <path class="vj-circuit-trace" d="M108,156 L180,156 L234,124" stroke="#818cf8" stroke-width="1.2" stroke-opacity="0.6" />
+                           <path class="vj-circuit-trace" d="M572,156 L500,156 L446,124" stroke="#818cf8" stroke-width="1.2" stroke-opacity="0.6" />
+                           <circle cx="340" cy="92" r="4" fill="#00f0ff" opacity="0.7" />
+                        </svg>
+
+                        <div class="vj-eyes-pair">
+                           <div class="vj-robot-eye vj-eye-left">
+                              <div class="vj-eye-glow"></div>
+                              <div class="vj-eye-iris-outer"></div>
+                              <div class="vj-eye-iris-inner"></div>
+                              <div class="vj-eye-pupil"><span class="vj-pupil-spec"></span></div>
+                              <div class="vj-eye-laser-scan"></div>
+                              <div class="vj-eyelid vj-eyelid-top"></div>
+                              <div class="vj-eyelid vj-eyelid-bottom"></div>
+                              <div class="vj-eye-seam"></div>
+                           </div>
+
+                           <div class="vj-eye-bridge" aria-hidden="true">
+                              <span></span><span></span><span></span>
+                           </div>
+
+                           <div class="vj-robot-eye vj-eye-right">
+                              <div class="vj-eye-glow"></div>
+                              <div class="vj-eye-iris-outer"></div>
+                              <div class="vj-eye-iris-inner"></div>
+                              <div class="vj-eye-pupil"><span class="vj-pupil-spec"></span></div>
+                              <div class="vj-eye-laser-scan"></div>
+                              <div class="vj-eyelid vj-eyelid-top"></div>
+                              <div class="vj-eyelid vj-eyelid-bottom"></div>
+                              <div class="vj-eye-seam"></div>
+                           </div>
+                        </div>
+                     </div>
+
+                     <!-- Energy Beams -->
+                     <div class="vj-vfx-beams" aria-hidden="true">
+                        <span class="vj-beam vj-beam-l"></span>
+                        <span class="vj-beam vj-beam-r"></span>
+                     </div>
+
+                     <!-- Act 2: Holographic Prompt Console -->
+                     <div class="vj-vfx-prompt-box">
+                        <div class="vj-prompt-header">
+                           <span class="vj-prompt-badge"><i class="fas fa-terminal me-1"></i> PROMPT INPUT</span>
+                           <div class="vj-prompt-tokens">
+                              <span class="vj-token">4K CINEMA</span>
+                              <span class="vj-token">VFX LIGHTING</span>
+                              <span class="vj-token">60 FPS MOTION</span>
+                           </div>
+                        </div>
+                        <div class="vj-prompt-line">
+                           <span class="vj-prompt-prefix">AI &gt;</span>
+                           <span id="vjVfxPromptTyped"></span>
+                           <span class="vj-prompt-caret"></span>
+                        </div>
+                     </div>
+
+                     <!-- Act 3: Synthesizing 4K AI Video Output -->
+                     <div class="vj-vfx-render-box">
+                        <div class="vj-render-viewport">
+                           <div class="vj-render-wireframe" aria-hidden="true">
+                              <div class="vj-wire-grid"></div>
+                              <div class="vj-wire-reticle">
+                                 <span>SYNTHESIZING LATENT FRAMES...</span>
+                              </div>
+                           </div>
+
+                           <div class="vj-render-reveal">
+                              <svg class="vj-render-scene-svg" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                 <defs>
+                                    <radialGradient id="vjSceneAura" cx="50%" cy="48%" r="55%">
+                                       <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45" />
+                                       <stop offset="48%" stop-color="#6366f1" stop-opacity="0.22" />
+                                       <stop offset="100%" stop-color="#05070e" stop-opacity="1" />
+                                    </radialGradient>
+                                    <linearGradient id="vjBeamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                       <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.55" />
+                                       <stop offset="100%" stop-color="#00f0ff" stop-opacity="0" />
+                                    </linearGradient>
+                                    <linearGradient id="vjPrismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                       <stop offset="0%" stop-color="#e0f2fe" />
+                                       <stop offset="45%" stop-color="#38bdf8" />
+                                       <stop offset="100%" stop-color="#818cf8" />
+                                    </linearGradient>
+                                 </defs>
+                                 <rect width="640" height="240" fill="url(#vjSceneAura)" />
+                                 <polygon points="180,0 245,0 365,240 120,240" fill="url(#vjBeamGrad)" opacity="0.28" />
+                                 <polygon points="395,0 460,0 520,240 275,240" fill="url(#vjBeamGrad)" opacity="0.22" />
+                                 <path d="M0,185 L640,185 M0,205 L640,205 M0,228 L640,228" stroke="rgba(56,189,248,0.22)" stroke-width="1" />
+                                 <path d="M320,175 L40,240 M320,175 L180,240 M320,175 L320,240 M320,175 L460,240 M320,175 L600,240" stroke="rgba(56,189,248,0.18)" stroke-width="1" />
+                                 <g class="vj-scene-hero-obj">
+                                    <ellipse cx="320" cy="182" rx="68" ry="12" fill="rgba(0,240,255,0.22)" />
+                                    <circle cx="320" cy="108" r="56" fill="none" stroke="rgba(0,240,255,0.45)" stroke-width="1.5" stroke-dasharray="10 6" />
+                                    <circle cx="320" cy="108" r="42" fill="none" stroke="rgba(129,140,248,0.55)" stroke-width="1.5" />
+                                    <polygon points="320,58 362,108 320,158 278,108" fill="url(#vjPrismGrad)" opacity="0.92" />
+                                    <polygon points="320,76 346,108 320,140 294,108" fill="#ffffff" opacity="0.45" />
+                                 </g>
+                                 <rect x="60" y="106" width="520" height="3" fill="#00f0ff" opacity="0.5" />
+                              </svg>
+                              <div class="vj-scene-hud-overlay">
+                                 <span class="vj-rec-pill"><i></i> REC 4K // 60FPS</span>
+                                 <span class="vj-frame-pill" id="vjVfxFrameCounter">FRAME 001 / 120</span>
+                              </div>
+                              <div class="vj-scene-eq" aria-hidden="true">
+                                 <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                              </div>
+                           </div>
+
+                           <div class="vj-render-laser-wipe"></div>
+                        </div>
+
+                        <div class="vj-render-footer">
+                           <div class="vj-render-bar-track">
+                              <div id="vjVfxRenderBar" class="vj-render-bar-fill"></div>
+                           </div>
+                           <div class="vj-render-meta">
+                              <span id="vjVfxRenderLabel">GENERATING COMMERCIAL VIDEO...</span>
+                              <span id="vjVfxRenderPct">0%</span>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
                </div>
             </div>
-            <div class="col-6 col-md-3">
-               <div class="vj-cr-card">
-                  <div class="text-white" style="font-size: 32px; font-weight: 900; line-height: 1.1;">4K</div>
-                  <div style="font-size: 11px; color: #888; text-transform: uppercase; margin-top: 8px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap;">Ultra HD Resolution</div>
-               </div>
-            </div>
-            <div class="col-6 col-md-3">
-               <div class="vj-cr-card">
-                  <div class="text-white" style="font-size: 32px; font-weight: 900; line-height: 1.1;">12+</div>
-                  <div style="font-size: 11px; color: #888; text-transform: uppercase; margin-top: 8px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap;">Languages Supported</div>
-               </div>
-            </div>
-            <div class="col-6 col-md-3">
-               <div class="vj-cr-card">
-                  <div class="text-white" style="font-size: 32px; font-weight: 900; line-height: 1.1;">70%</div>
-                  <div style="font-size: 11px; color: #888; text-transform: uppercase; margin-top: 8px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap;">Budget Saved vs Traditional</div>
-               </div>
-            </div>
-         </div>
-
-         <div class="d-flex flex-wrap justify-content-center gap-3 fade-anim" data-delay="0.4">
-            <a href="contact-v1-dark.html" class="d-inline-flex align-items-center gap-2 px-5 py-3" style="background: #FFFFFF; color: #000; font-weight: 700; border-radius: 30px; text-decoration: none; font-size: 15px; box-shadow: 0 10px 30px rgba(255,255,255,0.25);">
-               <span>Create AI Video Commercial</span>
-               <i class="fas fa-arrow-right"></i>
-            </a>
-            <a href="https://wa.me/917990506528?text=I%27m%20interested%20in%20AI%20Video%20Commercials" target="_blank" rel="noopener noreferrer" class="vj-btn-whatsapp d-inline-flex align-items-center justify-content-center px-4 py-3">
-               <span class="vj-wave-fill" aria-hidden="true">
-                  <span class="vj-wave-liquid vj-wave-back"></span>
-                  <span class="vj-wave-liquid"></span>
-               </span>
-               <span class="vj-btn-wa-content">
-                  <i class="fab fa-whatsapp vj-wa-icon"></i>
-                  <span>Instant WhatsApp Chat</span>
-               </span>
-            </a>
          </div>
       </div>
    </div>
+
+   <!-- EDITING CAPABILITIES -->
+   <section class="vj-edit-cap-section py-5" aria-label="Editing Capabilities">
+      <div class="container py-4">
+         <div class="text-center mb-5">
+            <span class="text-uppercase" style="font-size: 11.5px; letter-spacing: 2.2px; color: #38bdf8; font-weight: 700;">NEURAL STUDIO SUITE</span>
+            <h2 class="vj-edit-cap-heading mt-2 mb-2">EDITING CAPABILITIES</h2>
+            <p style="color: #94a3b8; max-width: 640px; margin: 0 auto; font-size: 15px; line-height: 1.65;">
+               Full-stack AI creative workflows engineered for high-retention reels, studio-grade visuals, and scalable brand campaigns.
+            </p>
+         </div>
+
+         <div class="row g-4">
+            <!-- 1. AI Image Generation -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+               <div class="vj-edit-cap-card" style="--cap-delay: 0s;">
+                  <div class="vj-edit-cap-inner">
+                     <div class="vj-cap-top">
+                        <span class="vj-cap-icon"><i class="fas fa-palette"></i></span>
+                        <span class="vj-cap-check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                     </div>
+                     <h3 class="vj-cap-title">AI Image Generation</h3>
+                     <p class="vj-cap-desc">Precision-prompted AI visuals in Midjourney, DALL&middot;E, and Stable Diffusion &mdash; consistent style, brand-accurate, production-ready.</p>
+                  </div>
+               </div>
+            </div>
+
+            <!-- 2. AI Video & Reel Editing -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+               <div class="vj-edit-cap-card" style="--cap-delay: -0.6s;">
+                  <div class="vj-edit-cap-inner">
+                     <div class="vj-cap-top">
+                        <span class="vj-cap-icon"><i class="fas fa-clapperboard"></i></span>
+                        <span class="vj-cap-check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                     </div>
+                     <h3 class="vj-cap-title">AI Video &amp; Reel Editing</h3>
+                     <p class="vj-cap-desc">Short-form video editing with AI-assisted motion, transitions, and pacing &mdash; built for Instagram Reels, YouTube Shorts, and TikTok.</p>
+                  </div>
+               </div>
+            </div>
+
+            <!-- 3. Photo Retouching & AI Enhancement -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+               <div class="vj-edit-cap-card" style="--cap-delay: -1.2s;">
+                  <div class="vj-edit-cap-inner">
+                     <div class="vj-cap-top">
+                        <span class="vj-cap-icon"><i class="fas fa-sparkles"></i></span>
+                        <span class="vj-cap-check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                     </div>
+                     <h3 class="vj-cap-title">Photo Retouching &amp; AI Enhancement</h3>
+                     <p class="vj-cap-desc">AI-powered background removal, object replacement, skin retouching, and product photo enhancement &mdash; fast, flawless, scalable.</p>
+                  </div>
+               </div>
+            </div>
+
+            <!-- 4. Brand-Consistent AI Content -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+               <div class="vj-edit-cap-card" style="--cap-delay: -1.8s;">
+                  <div class="vj-edit-cap-inner">
+                     <div class="vj-cap-top">
+                        <span class="vj-cap-icon"><i class="fas fa-layer-group"></i></span>
+                        <span class="vj-cap-check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                     </div>
+                     <h3 class="vj-cap-title">Brand-Consistent AI Content</h3>
+                     <p class="vj-cap-desc">All AI outputs styled to match your brand palette, typography, and aesthetic &mdash; so nothing looks generic or off-brand.</p>
+                  </div>
+               </div>
+            </div>
+
+            <!-- 5. Sound Design & Music Sync -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+               <div class="vj-edit-cap-card" style="--cap-delay: -2.4s;">
+                  <div class="vj-edit-cap-inner">
+                     <div class="vj-cap-top">
+                        <span class="vj-cap-icon"><i class="fas fa-music"></i></span>
+                        <span class="vj-cap-check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                     </div>
+                     <h3 class="vj-cap-title">Sound Design &amp; Music Sync</h3>
+                     <p class="vj-cap-desc">Royalty-free music selection and sound design synced to your video content &mdash; making every reel feel cinematic and professional.</p>
+                  </div>
+               </div>
+            </div>
+
+            <!-- 6. Text & Typography Overlays -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+               <div class="vj-edit-cap-card" style="--cap-delay: -3.0s;">
+                  <div class="vj-edit-cap-inner">
+                     <div class="vj-cap-top">
+                        <span class="vj-cap-icon"><i class="fas fa-align-left"></i></span>
+                        <span class="vj-cap-check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                     </div>
+                     <h3 class="vj-cap-title">Text &amp; Typography Overlays</h3>
+                     <p class="vj-cap-desc">Animated captions, kinetic typography, and branded lower-thirds added to every video asset for maximum retention and clarity.</p>
+                  </div>
+               </div>
+            </div>
+
+            <!-- 7. AI Tool Stack -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+               <div class="vj-edit-cap-card" style="--cap-delay: -3.6s;">
+                  <div class="vj-edit-cap-inner">
+                     <div class="vj-cap-top">
+                        <span class="vj-cap-icon"><i class="fas fa-robot"></i></span>
+                        <span class="vj-cap-check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                     </div>
+                     <h3 class="vj-cap-title">AI Tool Stack</h3>
+                     <p class="vj-cap-desc">We work across Midjourney, DALL&middot;E, Runway, Sora, Kling, ElevenLabs, and more &mdash; always using the right tool for the right output.</p>
+                  </div>
+               </div>
+            </div>
+
+            <!-- 8. Batch Content Production -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+               <div class="vj-edit-cap-card" style="--cap-delay: -4.2s;">
+                  <div class="vj-edit-cap-inner">
+                     <div class="vj-cap-top">
+                        <span class="vj-cap-icon"><i class="fas fa-cubes"></i></span>
+                        <span class="vj-cap-check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                     </div>
+                     <h3 class="vj-cap-title">Batch Content Production</h3>
+                     <p class="vj-cap-desc">Monthly content batches produced efficiently &mdash; 20, 40, or 60+ pieces per month &mdash; so you always have fresh content ready to post.</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
 
    <!-- SHOWCASE SECTION -->
    <div class="py-5" style="background: #0B0D11; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
@@ -337,7 +1520,7 @@
                </a>
                <a href="ai-video-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2" style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: #FFFFFF; color: #000000; box-shadow: 0 4px 20px rgba(255,255,255,0.25);">
                   <i class="fas fa-magic" style="color: #000000;"></i>
-                  <span>AI Video Commercials</span>
+                  <span>AI Media Generation</span>
                </a>
                <a href="graphics-design-dark.html" class="d-inline-flex align-items-center gap-2 px-4 py-2" style="border-radius: 30px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; background: rgba(255,255,255,0.04); color: #CCCCCC; border: 1px solid rgba(255,255,255,0.1);">
                   <i class="fas fa-palette" style="color: #888888;"></i>
@@ -368,14 +1551,14 @@
          <div class="container py-4">
             <div class="p-5 text-center position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
                <span class="d-inline-block px-3 py-1 mb-3 text-uppercase" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; font-size: 11px; letter-spacing: 2px; color: #CCCCCC;">SURAT'S PREMIER CREATIVE HOUSE</span>
-               <h2 class="text-white mb-3" style="font-size: 42px; font-weight: 800; letter-spacing: -0.5px;">Scale Your Brand With <span style="background: linear-gradient(90deg, #FFFFFF, #999999); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AI Video Commercials</span></h2>
-               <p class="mx-auto mb-4" style="max-width: 650px; color: #AAAAAA; font-size: 16px; line-height: 1.6;">Partner with Vijayho to conceptualize, shoot, and deploy high-impact creative campaigns that accelerate brand growth.</p>
+               <h2 class="text-white mb-3" style="font-size: 42px; font-weight: 800; letter-spacing: -0.5px;">Scale Your Brand With <span style="background: linear-gradient(90deg, #FFFFFF, #999999); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AI Media Generation</span></h2>
+               <p class="mx-auto mb-4" style="max-width: 650px; color: #AAAAAA; font-size: 16px; line-height: 1.6;">Partner with Vijayho to generate studio-grade AI visuals, videos, custom music, and high-impact creative campaigns that accelerate brand growth.</p>
                <div class="d-flex flex-wrap justify-content-center gap-3">
                   <a href="contact-v1-dark.html" class="d-inline-flex align-items-center gap-2 px-5 py-3" style="background: #FFFFFF; color: #000000; font-weight: 700; border-radius: 30px; text-decoration: none; font-size: 15px; box-shadow: 0 8px 30px rgba(255,255,255,0.25);">
-                     <span>Create AI Video Commercial</span>
+                     <span>Start AI Media Project</span>
                      <i class="fas fa-arrow-right"></i>
                   </a>
-                  <a href="https://wa.me/917990506528?text=I%27m%20interested%20in%20AI%20Video%20Commercials" target="_blank" rel="noopener noreferrer" class="vj-btn-whatsapp d-inline-flex align-items-center justify-content-center px-4 py-3">
+                  <a href="https://wa.me/917990506528?text=I%27m%20interested%20in%20AI%20Media%20Generation" target="_blank" rel="noopener noreferrer" class="vj-btn-whatsapp d-inline-flex align-items-center justify-content-center px-4 py-3">
                <span class="vj-wave-fill" aria-hidden="true">
                   <span class="vj-wave-liquid vj-wave-back"></span>
                   <span class="vj-wave-liquid"></span>
@@ -395,13 +1578,12 @@
                   <!-- footer area start -->
          <footer data-bg-color="#101216" style="border-top: 1px solid rgba(255, 255, 255, 0.1);">
             <div class="oit-footer-2-area z-index-1 pt-130 pb-30 p-relative">
-               <img class="oit-footer-2-shape" src="../../assets/img/shape/footer-shape-1.png" alt="">
                <div class="container">
                   <div class="row">
                      <div class="col-xl-7 col-lg-6 col-md-4">
-                        <div class="oit-footer-2-widget footer-widget-2-1 pb-195">
+                        <div class="oit-footer-2-widget footer-widget-2-1 pb-100">
                            <div class="oit-footer-2-widget-logo">
-                              <a href="index-5-dark.html"><img src="../../assets/img/logo/logo-big.png" alt="Vijayho"></a>
+                              <a href="index-5-dark.html"><img src="../../assets/img/logo/logo-white.png" alt="Vijayho" style="width: 100%; max-width: 460px; height: auto;"></a>
                            </div>
                         </div>
                      </div>
@@ -508,6 +1690,237 @@
    <script src="../../assets/js/ordain-it.js"></script>
    <script src="../../assets/js/nice-select.js"></script>
    <script src="../../assets/js/script.js"></script>
+   <script>
+      (function () {
+         const stage = document.getElementById("vjAiVfxStage");
+         const canvas = document.getElementById("vjAiVfxCanvas");
+         const statusEl = document.getElementById("vjVfxStatusText");
+         const promptTypedEl = document.getElementById("vjVfxPromptTyped");
+         const renderBarEl = document.getElementById("vjVfxRenderBar");
+         const renderPctEl = document.getElementById("vjVfxRenderPct");
+         const renderLabelEl = document.getElementById("vjVfxRenderLabel");
+         const frameCounterEl = document.getElementById("vjVfxFrameCounter");
+         const replayBtn = document.getElementById("vjVfxReplayBtn");
+         const tokens = document.querySelectorAll("#vjAiVfxStage .vj-token");
+
+         if (!stage || !canvas) return;
+
+         const PROMPTS = [
+            'Generate 4K commercial: "Futuristic brand hero, volumetric cyan rim light, neural motion --fps 60"',
+            'Render luxury product film: "Macro glass droplets, anamorphic orbit camera, studio glow --4k"',
+            'Synthesize AI avatar ad: "Photorealistic spokesperson, cinema key light, multilingual voice --ultra"'
+         ];
+
+         let promptIdx = 0;
+         let timers = [];
+         let typingTimer = null;
+         let progressRaf = null;
+         let particleRaf = null;
+         let phaseEnergy = 0.55;
+
+         function clearAllTimers() {
+            timers.forEach((id) => clearTimeout(id));
+            timers = [];
+            if (typingTimer) {
+               clearInterval(typingTimer);
+               typingTimer = null;
+            }
+            if (progressRaf) {
+               cancelAnimationFrame(progressRaf);
+               progressRaf = null;
+            }
+         }
+
+         const ctx = canvas.getContext("2d");
+         let particles = [];
+
+         function resizeCanvas() {
+            canvas.width = stage.clientWidth || 540;
+            canvas.height = stage.clientHeight || 540;
+         }
+
+         function createParticles() {
+            const count = 48;
+            particles = Array.from({ length: count }, () => ({
+               x: Math.random() * canvas.width,
+               y: Math.random() * canvas.height,
+               vx: (Math.random() - 0.5) * 0.65,
+               vy: (Math.random() - 0.5) * 0.65,
+               r: Math.random() * 1.8 + 0.7,
+               hue: Math.random() > 0.35 ? "0, 240, 255" : "129, 140, 248",
+               alpha: Math.random() * 0.55 + 0.2,
+            }));
+         }
+
+         function drawParticles() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const cx = canvas.width / 2;
+            const cy = canvas.height * 0.26;
+
+            for (let i = 0; i < particles.length; i++) {
+               const p = particles[i];
+               p.x += p.vx * phaseEnergy;
+               p.y += p.vy * phaseEnergy;
+
+               if (p.x < 0) p.x = canvas.width;
+               if (p.x > canvas.width) p.x = 0;
+               if (p.y < 0) p.y = canvas.height;
+               if (p.y > canvas.height) p.y = 0;
+
+               ctx.beginPath();
+               ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+               ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
+               ctx.fill();
+
+               const dx = p.x - cx;
+               const dy = p.y - cy;
+               if (dx * dx + dy * dy < 32000) {
+                  for (let j = i + 1; j < particles.length; j++) {
+                     const q = particles[j];
+                     const ddx = p.x - q.x;
+                     const ddy = p.y - q.y;
+                     const distSq = ddx * ddx + ddy * ddy;
+                     if (distSq < 7500) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(q.x, q.y);
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - distSq / 7500) * 0.16})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                     }
+                  }
+               }
+            }
+
+            particleRaf = requestAnimationFrame(drawParticles);
+         }
+
+         function runRenderProgress() {
+            const start = performance.now();
+            const dur = 1450;
+
+            function tick(now) {
+               const p = Math.min((now - start) / dur, 1);
+               const eased = 1 - Math.pow(1 - p, 2);
+               const pct = Math.round(eased * 100);
+               const frame = Math.max(1, Math.round(eased * 120));
+
+               if (renderBarEl) renderBarEl.style.width = `${pct}%`;
+               if (renderPctEl) renderPctEl.textContent = `${pct}%`;
+               if (frameCounterEl) {
+                  frameCounterEl.textContent = `FRAME ${String(frame).padStart(3, "0")} / 120`;
+               }
+
+               if (p < 1) {
+                  progressRaf = requestAnimationFrame(tick);
+               } else if (renderLabelEl) {
+                  renderLabelEl.textContent = "4K COMMERCIAL READY";
+               }
+            }
+
+            progressRaf = requestAnimationFrame(tick);
+         }
+
+         function runCycle(initialDelayMs) {
+            clearAllTimers();
+            const promptText = PROMPTS[promptIdx % PROMPTS.length];
+            promptIdx++;
+
+            stage.classList.remove("phase-eyes-open", "phase-prompt", "phase-render", "phase-render-wipe");
+            if (statusEl) statusEl.textContent = "CORE STANDBY // BOOTING OPTICS";
+            if (promptTypedEl) promptTypedEl.textContent = "";
+            if (renderBarEl) renderBarEl.style.width = "0%";
+            if (renderPctEl) renderPctEl.textContent = "0%";
+            if (renderLabelEl) renderLabelEl.textContent = "GENERATING COMMERCIAL VIDEO...";
+            if (frameCounterEl) frameCounterEl.textContent = "FRAME 001 / 120";
+            tokens.forEach((t) => t.classList.remove("is-active"));
+            phaseEnergy = 0.55;
+
+            resizeCanvas();
+            if (!particles.length) createParticles();
+            if (!particleRaf) particleRaf = requestAnimationFrame(drawParticles);
+
+            const t0 = initialDelayMs;
+
+            // Act 1: Robot Eyes Open + Optical Shockwave & Lens Flare
+            timers.push(
+               setTimeout(() => {
+                  stage.classList.add("phase-eyes-open");
+                  phaseEnergy = 2.0;
+                  if (statusEl) statusEl.textContent = "OPTICAL CORE: ONLINE // SCANNING";
+               }, t0 + 250)
+            );
+
+            // Act 2: Holographic Prompt Typing
+            timers.push(
+               setTimeout(() => {
+                  stage.classList.add("phase-prompt");
+                  phaseEnergy = 1.4;
+                  if (statusEl) statusEl.textContent = "NEURAL PROMPT // PARSING SCENE";
+
+                  let idx = 0;
+                  typingTimer = setInterval(() => {
+                     idx += 2;
+                     if (promptTypedEl) promptTypedEl.textContent = promptText.slice(0, idx);
+                     if (idx > 18 && tokens[0]) tokens[0].classList.add("is-active");
+                     if (idx > 44 && tokens[1]) tokens[1].classList.add("is-active");
+                     if (idx > 68 && tokens[2]) tokens[2].classList.add("is-active");
+
+                     if (idx >= promptText.length) {
+                        clearInterval(typingTimer);
+                        typingTimer = null;
+                     }
+                  }, 24);
+               }, t0 + 1200)
+            );
+
+            // Act 3: AI Video Synthesis & Laser Reveal Wipe
+            timers.push(
+               setTimeout(() => {
+                  stage.classList.add("phase-render");
+                  phaseEnergy = 2.5;
+                  if (statusEl) statusEl.textContent = "DIFFUSION ENGINE // RENDERING 4K";
+               }, t0 + 2600)
+            );
+
+            timers.push(
+               setTimeout(() => {
+                  stage.classList.add("phase-render-wipe");
+                  runRenderProgress();
+               }, t0 + 2800)
+            );
+
+            // Hold finished video then loop smoothly with next prompt
+            timers.push(
+               setTimeout(() => {
+                  runCycle(200);
+               }, t0 + 6600)
+            );
+         }
+
+         window.addEventListener("resize", resizeCanvas);
+
+         if (replayBtn) {
+            replayBtn.addEventListener("click", () => runCycle(80));
+         }
+
+         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            stage.classList.add("phase-eyes-open", "phase-prompt", "phase-render", "phase-render-wipe");
+            if (promptTypedEl) promptTypedEl.textContent = PROMPTS[0];
+            if (renderBarEl) renderBarEl.style.width = "100%";
+            if (renderPctEl) renderPctEl.textContent = "100%";
+            if (renderLabelEl) renderLabelEl.textContent = "4K COMMERCIAL READY";
+            tokens.forEach((t) => t.classList.add("is-active"));
+            return;
+         }
+
+         window.addEventListener("load", () => {
+            // Sync first eye-opening right as the site preloader finishes fading out
+            runCycle(1550);
+         });
+      })();
+   </script>
 
 </body>
 
