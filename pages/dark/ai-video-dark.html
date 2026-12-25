@@ -1108,7 +1108,144 @@
          margin-bottom: 0;
       }
 
+      /* Separate Horizontal Video-Frame Movie Rolling Strip */
+      .vj-ai-reel-section {
+         background: #06080f;
+         border-top: 1px solid rgba(0, 240, 255, 0.12);
+         border-bottom: 1px solid rgba(0, 240, 255, 0.12);
+         overflow: hidden;
+      }
+
+      .vj-ai-reel-marquee {
+         position: relative;
+         width: 100%;
+         max-width: 1720px;
+         margin: 0 auto;
+         overflow: hidden;
+         -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 7%, #000000 93%, transparent 100%);
+         mask-image: linear-gradient(to right, transparent 0%, #000000 7%, #000000 93%, transparent 100%);
+      }
+
+      .vj-ai-reel-track {
+         display: flex;
+         align-items: stretch;
+         width: max-content;
+         gap: 18px;
+         padding-right: 18px;
+         will-change: transform;
+         animation: vjAiReelScroll 32s linear infinite;
+      }
+
+      .vj-ai-reel-marquee:hover .vj-ai-reel-track {
+         animation-play-state: paused;
+      }
+
+      @keyframes vjAiReelScroll {
+         0% { transform: translate3d(0, 0, 0); }
+         100% { transform: translate3d(-50%, 0, 0); }
+      }
+
+      .vj-reel-frame {
+         position: relative;
+         height: 230px;
+         flex-shrink: 0;
+         border-radius: 16px;
+         overflow: hidden;
+         background: linear-gradient(155deg, #091228 0%, #050812 100%);
+         border: 1px solid rgba(56, 189, 248, 0.25);
+         box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(14, 165, 233, 0.08);
+         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      }
+
+      .vj-reel-frame:hover {
+         transform: translateY(-4px) scale(1.015);
+         border-color: rgba(0, 240, 255, 0.7);
+         box-shadow: 0 20px 44px rgba(0, 240, 255, 0.16), inset 0 0 34px rgba(56, 189, 248, 0.16);
+      }
+
+      .vj-reel-frame.is-square {
+         width: 230px;
+      }
+
+      .vj-reel-frame.is-horizontal {
+         width: 390px;
+      }
+
+      .vj-reel-frame.is-reel {
+         width: 146px;
+      }
+
+      .vj-reel-frame svg {
+         width: 100%;
+         height: 100%;
+         display: block;
+      }
+
+      .vj-reel-play {
+         position: absolute;
+         left: 50%;
+         top: 50%;
+         transform: translate(-50%, -50%);
+         width: 48px;
+         height: 48px;
+         border-radius: 50%;
+         background: rgba(6, 12, 26, 0.62);
+         border: 1.5px solid rgba(56, 189, 248, 0.55);
+         backdrop-filter: blur(6px);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         color: #e0f2fe;
+         font-size: 14px;
+         box-shadow: 0 0 20px rgba(0, 240, 255, 0.22);
+         pointer-events: none;
+         transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .vj-reel-play i {
+         margin-left: 2px;
+      }
+
+      .vj-reel-frame:hover .vj-reel-play {
+         transform: translate(-50%, -50%) scale(1.1);
+         background: rgba(14, 165, 233, 0.35);
+         border-color: #00f0ff;
+         color: #ffffff;
+         box-shadow: 0 0 26px rgba(0, 240, 255, 0.45);
+      }
+
+      @media (max-width: 767px) {
+         .vj-ai-reel-track {
+            gap: 12px;
+            padding-right: 12px;
+         }
+
+         .vj-reel-frame {
+            height: 165px;
+            border-radius: 12px;
+         }
+
+         .vj-reel-frame.is-square {
+            width: 165px;
+         }
+
+         .vj-reel-frame.is-horizontal {
+            width: 280px;
+         }
+
+         .vj-reel-frame.is-reel {
+            width: 106px;
+         }
+
+         .vj-reel-play {
+            width: 38px;
+            height: 38px;
+            font-size: 11px;
+         }
+      }
+
       @media (prefers-reduced-motion: reduce) {
+         .vj-ai-reel-track,
          .vj-edit-cap-card::before,
          .vj-edit-cap-card::after {
             animation: none !important;
@@ -1338,6 +1475,178 @@
          </div>
       </div>
    </div>
+
+   <!-- AI VIDEO FORMAT ROLLING STRIP (Horizontal 16:9, Reel 9:16, Square 1:1 - Blue Shapes) -->
+   <section class="vj-ai-reel-section py-5" aria-label="AI Video Format Rolling Showcase">
+      <div class="vj-ai-reel-marquee">
+         <div class="vj-ai-reel-track">
+            <!-- Frame 1: Square (1:1) -->
+            <div class="vj-reel-frame is-square" aria-label="Square video frame">
+               <svg viewBox="0 0 230 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                     <radialGradient id="vjRf1" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0" />
+                     </radialGradient>
+                  </defs>
+                  <rect width="230" height="230" fill="url(#vjRf1)" />
+                  <circle cx="115" cy="115" r="82" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="8 6" />
+                  <circle cx="115" cy="115" r="56" fill="none" stroke="#00f0ff" stroke-opacity="0.65" stroke-width="2" />
+                  <circle cx="115" cy="115" r="30" fill="#2563eb" opacity="0.85" />
+                  <circle cx="172" cy="58" r="10" fill="#38bdf8" opacity="0.7" />
+               </svg>
+               <span class="vj-reel-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+            </div>
+
+            <!-- Frame 2: Square (1:1) -->
+            <div class="vj-reel-frame is-square" aria-label="Square video frame">
+               <svg viewBox="0 0 230 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                     <linearGradient id="vjRf2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00f0ff" />
+                        <stop offset="100%" stop-color="#1d4ed8" />
+                     </linearGradient>
+                  </defs>
+                  <path d="M -15,155 Q 55,55 125,120 T 245,55" fill="none" stroke="url(#vjRf2)" stroke-width="28" stroke-linecap="round" opacity="0.85" />
+                  <path d="M -15,192 Q 70,105 140,162 T 245,105" fill="none" stroke="#3b82f6" stroke-width="14" stroke-linecap="round" opacity="0.55" />
+                  <circle cx="52" cy="54" r="14" fill="#93c5fd" opacity="0.8" />
+               </svg>
+               <span class="vj-reel-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+            </div>
+
+            <!-- Frame 3: Horizontal (16:9) -->
+            <div class="vj-reel-frame is-horizontal" aria-label="Horizontal widescreen video frame">
+               <svg viewBox="0 0 390 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                     <linearGradient id="vjRf3" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.5" />
+                        <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0" />
+                     </linearGradient>
+                     <linearGradient id="vjRf3Prism" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#bae6fd" />
+                        <stop offset="50%" stop-color="#38bdf8" />
+                        <stop offset="100%" stop-color="#2563eb" />
+                     </linearGradient>
+                  </defs>
+                  <polygon points="80,0 145,0 220,230 35,230" fill="url(#vjRf3)" opacity="0.32" />
+                  <polygon points="245,0 310,0 355,230 170,230" fill="url(#vjRf3)" opacity="0.28" />
+                  <path d="M0,178 L390,178 M0,202 L390,202" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1" />
+                  <polygon points="195,50 245,115 195,180 145,115" fill="url(#vjRf3Prism)" opacity="0.9" />
+                  <circle cx="90" cy="115" r="24" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2" />
+                  <circle cx="300" cy="115" r="24" fill="none" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="2" />
+               </svg>
+               <span class="vj-reel-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+            </div>
+
+            <!-- Frame 4: Reel (9:16) -->
+            <div class="vj-reel-frame is-reel" aria-label="Vertical reel video frame">
+               <svg viewBox="0 0 146 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                     <linearGradient id="vjRf4" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" />
+                        <stop offset="100%" stop-color="#1e40af" />
+                     </linearGradient>
+                  </defs>
+                  <rect x="24" y="24" width="38" height="118" rx="19" fill="url(#vjRf4)" opacity="0.9" />
+                  <rect x="78" y="24" width="44" height="44" rx="22" fill="#00f0ff" opacity="0.72" />
+                  <rect x="78" y="82" width="44" height="124" rx="16" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.65" />
+                  <circle cx="43" cy="176" r="19" fill="#2563eb" opacity="0.85" />
+               </svg>
+               <span class="vj-reel-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+            </div>
+
+            <!-- Frame 5: Horizontal (16:9) -->
+            <div class="vj-reel-frame is-horizontal" aria-label="Horizontal widescreen video frame">
+               <svg viewBox="0 0 390 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                     <linearGradient id="vjRf5" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.85" />
+                        <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.9" />
+                        <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.85" />
+                     </linearGradient>
+                  </defs>
+                  <path d="M0,140 C95,85 160,185 265,115 C325,75 360,115 390,95 L390,230 L0,230 Z" fill="url(#vjRf5)" opacity="0.65" />
+                  <path d="M0,175 C110,130 205,205 390,145 L390,230 L0,230 Z" fill="#1e40af" opacity="0.72" />
+                  <circle cx="115" cy="72" r="32" fill="#38bdf8" opacity="0.82" />
+                  <circle cx="290" cy="64" r="18" fill="#bae6fd" opacity="0.65" />
+               </svg>
+               <span class="vj-reel-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+            </div>
+
+            <!-- Frame 6: Reel (9:16) -->
+            <div class="vj-reel-frame is-reel" aria-label="Vertical reel video frame">
+               <svg viewBox="0 0 146 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <path d="M73,26 Q78,108 130,115 Q78,122 73,204 Q68,122 16,115 Q68,108 73,26 Z" fill="#0ea5e9" opacity="0.9" />
+                  <circle cx="73" cy="115" r="24" fill="none" stroke="#93c5fd" stroke-width="2" />
+                  <circle cx="73" cy="115" r="9" fill="#e0f2fe" />
+               </svg>
+               <span class="vj-reel-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+            </div>
+
+            <!-- Duplicate Set for Seamless Horizontal Infinite Loop -->
+            <div class="vj-reel-frame is-square" aria-hidden="true">
+               <svg viewBox="0 0 230 230" preserveAspectRatio="xMidYMid slice">
+                  <rect width="230" height="230" fill="url(#vjRf1)" />
+                  <circle cx="115" cy="115" r="82" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="8 6" />
+                  <circle cx="115" cy="115" r="56" fill="none" stroke="#00f0ff" stroke-opacity="0.65" stroke-width="2" />
+                  <circle cx="115" cy="115" r="30" fill="#2563eb" opacity="0.85" />
+                  <circle cx="172" cy="58" r="10" fill="#38bdf8" opacity="0.7" />
+               </svg>
+               <span class="vj-reel-play"><i class="fas fa-play"></i></span>
+            </div>
+
+            <div class="vj-reel-frame is-square" aria-hidden="true">
+               <svg viewBox="0 0 230 230" preserveAspectRatio="xMidYMid slice">
+                  <path d="M -15,155 Q 55,55 125,120 T 245,55" fill="none" stroke="url(#vjRf2)" stroke-width="28" stroke-linecap="round" opacity="0.85" />
+                  <path d="M -15,192 Q 70,105 140,162 T 245,105" fill="none" stroke="#3b82f6" stroke-width="14" stroke-linecap="round" opacity="0.55" />
+                  <circle cx="52" cy="54" r="14" fill="#93c5fd" opacity="0.8" />
+               </svg>
+               <span class="vj-reel-play"><i class="fas fa-play"></i></span>
+            </div>
+
+            <div class="vj-reel-frame is-horizontal" aria-hidden="true">
+               <svg viewBox="0 0 390 230" preserveAspectRatio="xMidYMid slice">
+                  <polygon points="80,0 145,0 220,230 35,230" fill="url(#vjRf3)" opacity="0.32" />
+                  <polygon points="245,0 310,0 355,230 170,230" fill="url(#vjRf3)" opacity="0.28" />
+                  <path d="M0,178 L390,178 M0,202 L390,202" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1" />
+                  <polygon points="195,50 245,115 195,180 145,115" fill="url(#vjRf3Prism)" opacity="0.9" />
+                  <circle cx="90" cy="115" r="24" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2" />
+                  <circle cx="300" cy="115" r="24" fill="none" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="2" />
+               </svg>
+               <span class="vj-reel-play"><i class="fas fa-play"></i></span>
+            </div>
+
+            <div class="vj-reel-frame is-reel" aria-hidden="true">
+               <svg viewBox="0 0 146 230" preserveAspectRatio="xMidYMid slice">
+                  <rect x="24" y="24" width="38" height="118" rx="19" fill="url(#vjRf4)" opacity="0.9" />
+                  <rect x="78" y="24" width="44" height="44" rx="22" fill="#00f0ff" opacity="0.72" />
+                  <rect x="78" y="82" width="44" height="124" rx="16" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.65" />
+                  <circle cx="43" cy="176" r="19" fill="#2563eb" opacity="0.85" />
+               </svg>
+               <span class="vj-reel-play"><i class="fas fa-play"></i></span>
+            </div>
+
+            <div class="vj-reel-frame is-horizontal" aria-hidden="true">
+               <svg viewBox="0 0 390 230" preserveAspectRatio="xMidYMid slice">
+                  <path d="M0,140 C95,85 160,185 265,115 C325,75 360,115 390,95 L390,230 L0,230 Z" fill="url(#vjRf5)" opacity="0.65" />
+                  <path d="M0,175 C110,130 205,205 390,145 L390,230 L0,230 Z" fill="#1e40af" opacity="0.72" />
+                  <circle cx="115" cy="72" r="32" fill="#38bdf8" opacity="0.82" />
+                  <circle cx="290" cy="64" r="18" fill="#bae6fd" opacity="0.65" />
+               </svg>
+               <span class="vj-reel-play"><i class="fas fa-play"></i></span>
+            </div>
+
+            <div class="vj-reel-frame is-reel" aria-hidden="true">
+               <svg viewBox="0 0 146 230" preserveAspectRatio="xMidYMid slice">
+                  <path d="M73,26 Q78,108 130,115 Q78,122 73,204 Q68,122 16,115 Q68,108 73,26 Z" fill="#0ea5e9" opacity="0.9" />
+                  <circle cx="73" cy="115" r="24" fill="none" stroke="#93c5fd" stroke-width="2" />
+                  <circle cx="73" cy="115" r="9" fill="#e0f2fe" />
+               </svg>
+               <span class="vj-reel-play"><i class="fas fa-play"></i></span>
+            </div>
+         </div>
+      </div>
+   </section>
 
    <!-- EDITING CAPABILITIES -->
    <section class="vj-edit-cap-section py-5" aria-label="Editing Capabilities">
